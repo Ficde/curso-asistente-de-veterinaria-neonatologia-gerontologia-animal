@@ -1,0 +1,1283 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Espacio de Repaso - FICDE</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ficde-azul-dark: #134252;
+            --ficde-azul-light: #2c5c6e;
+            --ficde-naranja: #e68161;
+            --ficde-naranja-hover: #ff9f85;
+            --tarjeta-bg: #f0f4f5;
+            --input-bg: #e2e8eb;
+            --texto-principal: #0f2d38;
+            --texto-secundario: #4a636e;
+            --verde-exito: #2e7d32;
+            --verde-bg: #c8e6c9;
+            --rojo-error: #c62828;
+            --naranja-bg: #ffe0b2;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, var(--ficde-azul-dark) 0%, #0a252e 100%);
+            min-height: 100vh;
+            color: var(--texto-principal);
+            padding: 20px;
+            background-attachment: fixed;
+        }
+
+        .container { max-width: 1200px; margin: 0 auto; }
+
+        header {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 15px 30px;
+            border-radius: 16px;
+            margin-bottom: 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .logo-img { height: 50px; width: auto; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3)); }
+
+        .module-tag {
+            background: var(--ficde-naranja);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .welcome-card {
+            background: var(--tarjeta-bg);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+            border-bottom: 6px solid var(--ficde-naranja);
+            margin-bottom: 30px;
+        }
+
+        .welcome-title {
+            color: var(--ficde-azul-dark);
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            font-weight: 800;
+        }
+
+        .fede-avatar-large {
+            width: 140px; height: 140px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            background: var(--ficde-naranja);
+            padding: 5px;
+            box-shadow: 0 10px 25px rgba(230, 129, 97, 0.5);
+            cursor: pointer;
+            transition: transform 0.3s;
+            overflow: hidden;
+        }
+
+        .fede-avatar-large:hover { transform: scale(1.1); }
+
+        .fede-avatar-large img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 4px solid white;
+        }
+
+        .blocks-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+        }
+
+        .block-card {
+            background: var(--tarjeta-bg);
+            padding: 30px;
+            border-radius: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            border: 2px solid transparent;
+        }
+
+        .block-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--ficde-naranja);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .block-icon {
+            font-size: 3rem; margin-bottom: 15px;
+            background: rgba(19, 66, 82, 0.1);
+            width: 70px; height: 70px;
+            display: flex; align-items: center; justify-content: center;
+            border-radius: 50%; color: var(--ficde-azul-dark);
+        }
+
+        .block-title { color: var(--ficde-azul-dark); font-size: 1.3rem; font-weight: 700; margin-bottom: 10px; }
+
+        .block-desc { color: var(--texto-secundario); font-size: 0.9rem; line-height: 1.5; }
+
+        .activity-screen {
+            display: none;
+            grid-template-columns: 280px 1fr;
+            gap: 25px;
+            align-items: start;
+        }
+
+        .activity-screen.active { display: grid; }
+
+        .tutor-sidebar {
+            background: var(--ficde-azul-light);
+            padding: 30px;
+            border-radius: 16px;
+            text-align: center;
+            color: white;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+            position: sticky; top: 20px;
+        }
+
+        .tutor-bubble {
+            background: rgba(255,255,255,0.95);
+            padding: 20px;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            color: var(--ficde-azul-dark);
+            margin-top: 20px;
+            position: relative;
+            text-align: left;
+        }
+
+        .tutor-bubble::after {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            border-width: 0 10px 10px;
+            border-style: solid;
+            border-color: transparent transparent rgba(255,255,255,0.95);
+            transform: translateX(-50%);
+        }
+
+        .activity-content {
+            background: var(--tarjeta-bg);
+            padding: 40px;
+            border-radius: 16px;
+            min-height: 500px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .act-badge {
+            background: var(--ficde-naranja);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .act-title { font-size: 1.8rem; color: var(--ficde-azul-dark); margin: 15px 0; font-weight: 800; }
+
+        .act-instruction { font-size: 1.1rem; color: var(--texto-secundario); margin-bottom: 30px; }
+
+        .student-input {
+            width: 100%;
+            height: 150px;
+            padding: 20px;
+            background: var(--input-bg);
+            border: 2px solid transparent;
+            border-radius: 12px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            color: var(--ficde-azul-dark);
+            transition: all 0.3s;
+        }
+
+        .student-input:focus { background: white; border-color: var(--ficde-naranja); outline: none; }
+
+        .fill-input {
+            border: none;
+            border-bottom: 2px solid var(--ficde-naranja);
+            background: transparent;
+            font-weight: 700;
+            color: var(--ficde-azul-dark);
+            text-align: center;
+            width: 150px;
+            font-size: 1.1rem;
+        }
+
+        .btn-action {
+            width: 100%;
+            padding: 18px;
+            margin-top: 30px;
+            border: none;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            background: linear-gradient(90deg, var(--ficde-naranja), #ff9f85);
+            color: white;
+            box-shadow: 0 6px 20px rgba(230, 129, 97, 0.4);
+            transition: transform 0.2s;
+        }
+
+        .btn-action:hover { transform: translateY(-3px); }
+
+        .btn-back {
+            background: transparent;
+            color: var(--texto-secundario);
+            box-shadow: none;
+            border: 2px solid #ccc;
+            margin-top: 15px;
+        }
+
+        .btn-back:hover { background: #e0e0e0; color: var(--ficde-azul-dark); }
+
+        .traffic-row, .checklist-item {
+            background: white;
+            margin-bottom: 12px;
+            padding: 15px 20px;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .traffic-row:hover, .checklist-item:hover { border-color: var(--ficde-naranja); transform: translateX(5px); }
+
+        .traffic-btn {
+            width: 35px; height: 35px;
+            border-radius: 50%; border: 2px solid #ddd;
+            cursor: pointer;
+            opacity: 0.3;
+        }
+
+        .traffic-btn.active { opacity: 1; transform: scale(1.2); border-color: var(--ficde-azul-dark); }
+
+        .bg-green { background: #4CAF50; }
+
+        .bg-yellow { background: #FFC107; }
+
+        .bg-red { background: #f44336; }
+
+        .check-box {
+            width: 24px; height: 24px;
+            border: 2px solid #ccc;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+        }
+
+        .checklist-item.selected { border-color: var(--ficde-naranja); background: #fff5f0; }
+
+        .checklist-item.selected .check-box { background: var(--ficde-naranja); border-color: var(--ficde-naranja); color: white; }
+
+        .feedback-area {
+            margin-top: 30px;
+            padding: 25px;
+            border-radius: 12px;
+            display: none;
+            animation: slideUp 0.4s;
+        }
+
+        .feedback-success { background: var(--verde-bg); color: #1b5e20; border-left: 6px solid var(--verde-exito); }
+
+        .feedback-retry { background: var(--naranja-bg); color: #bf360c; border-left: 6px solid #ef6c00; }
+
+        .feedback-fail { background: #cfd8dc; color: #37474f; border-left: 6px solid #455a64; }
+
+        #musicToggle {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--ficde-naranja);
+            color: white;
+            border: none;
+            cursor: pointer;
+            z-index: 100;
+            font-size: 1.5rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 768px) {
+            .activity-screen { grid-template-columns: 1fr; }
+            .tutor-sidebar { display: flex; align-items: center; gap: 20px; }
+            .fede-avatar-large { width: 80px; height: 80px; }
+            .tutor-bubble::after { display: none; }
+        }
+/* 🐾 HUELLAS SUAVES FICDE */
+.huella {
+    position: fixed;
+    pointer-events: none;
+    font-size: 22px;
+    opacity: 0.85;
+    z-index: 9999;
+    color: var(--ficde-naranja);
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.35));
+    animation: huellaFade 2.8s ease-out forwards;
+}
+
+@keyframes huellaFade {
+    0% {
+        transform: scale(1) translateY(0);
+        opacity: 0.85;
+    }
+    100% {
+        transform: scale(0.75) translateY(24px);
+        opacity: 0;
+    }
+}
+    </style>
+</head>
+
+<body>
+    <!-- AUDIOS MP3 - Todos en la misma carpeta -->
+    <audio id="bgMusic" loop preload="auto">
+        <source src="chill-study-desk-focus-concentration-lofi-451180.mp3" type="audio/mpeg">
+    </audio>
+
+    <audio id="saludoInicial" preload="auto" src="saludoinicial.mp3"></audio>
+    <audio id="mensaje1Ejercicios" preload="auto" src="mensaje1ejercicios.mp3"></audio>
+    <audio id="mensaje2Ejercicios" preload="auto" src="mensaje2ejercicios.mp3"></audio>
+    <audio id="mensaje3Ejercicios" preload="auto" src="mensaje3ejercicios.mp3"></audio>
+    <audio id="mensaje4Ejercicios" preload="auto" src="mensaje4ejercicios.mp3"></audio>
+    <audio id="respuestaCorrecta" preload="auto" src="respuestacorrecta.mp3"></audio>
+    <audio id="primerError" preload="auto" src="primererror.mp3"></audio>
+    <audio id="segundoError" preload="auto" src="segundoerror.mp3"></audio>
+    <audio id="loLograste" preload="auto" src="lolograste.mp3"></audio>
+
+    <audio id="hoverSound" preload="auto" src="https://assets.mixkit.co/active_storage/sfx/2571/2571-preview.m4a"></audio>
+    <audio id="clickSound" preload="auto" src="https://assets.mixkit.co/active_storage/sfx/2568/2568-preview.m4a"></audio>
+    <audio id="successSound" preload="auto" src="https://assets.mixkit.co/active_storage/sfx/1435/1435-preview.m4a"></audio>
+
+    <button id="musicToggle" onclick="toggleMusic()">🔇</button>
+
+    <div class="container">
+        <header>
+            <div class="logo-container">
+                <img src="logo.png" alt="FICDE" class="logo-img" onerror="this.style.display='none'; document.getElementById('altLogo').style.display='block'">
+                <h2 id="altLogo" style="display:none; color:white; font-weight:800;">FICDE</h2>
+            </div>
+            <div class="module-tag">Módulo Neonatología y Gerontología Animal</div>
+        </header>
+
+        <div id="selectionScreen">
+            <div class="welcome-card">
+                <div class="fede-avatar-large" onclick="playAudio('saludoInicial')">
+                    <img src="personaje.gif" alt="Fede">
+                </div>
+                <h1 class="welcome-title">Espacio de Repaso Interactivo</h1>
+                <p style="color: var(--texto-secundario); font-size: 1.1rem;">Donde el conocimiento se convierte en acción</p>
+            </div>
+
+            <div class="blocks-grid">
+                <div class="block-card" onclick="startModule('sintesis')">
+                    <div class="block-icon">🧠</div>
+                    <div class="block-title">Síntesis</div>
+                    <div class="block-desc">Neonatos y geriátricos: características, necesidades básicas y signos de alarma.</div>
+                </div>
+
+                <div class="block-card" onclick="startModule('analisis')">
+                    <div class="block-icon">🔍</div>
+                    <div class="block-title">Análisis Crítico</div>
+                    <div class="block-desc">Vulnerabilidad, errores frecuentes, dolor, controles y rol del tutor.</div>
+                </div>
+
+                <div class="block-card" onclick="startModule('escenarios')">
+                    <div class="block-icon">🎬</div>
+                    <div class="block-title">Escenarios</div>
+                    <div class="block-desc">Camadas huérfanas, caídas, desorientación, hipotermia, incontinencia y fin de vida.</div>
+                </div>
+
+                <div class="block-card" onclick="startModule('practica')">
+                    <div class="block-icon">⚡</div>
+                    <div class="block-title">Práctica</div>
+                    <div class="block-desc">Registros, planes de cuidado, entrevistas, educación y trabajo en equipo.</div>
+                </div>
+            </div>
+        </div>
+
+        <div id="activityScreen" class="activity-screen">
+            <div class="tutor-sidebar">
+                <div class="fede-avatar-large" style="width: 100px; height: 100px; border-color: var(--ficde-naranja);" onclick="replayTutorMessage()">
+                    <img src="personaje.gif" alt="Fede">
+                </div>
+                <div style="flex:1;">
+                    <h3 style="color:var(--ficde-naranja); margin-bottom:5px;">Tutor Fede</h3>
+                    <div class="tutor-bubble" id="tutorMessage"></div>
+                </div>
+            </div>
+
+            <div class="activity-content" id="activityContainer"></div>
+        </div>
+    </div>
+
+    <script>
+        // ===== GESTIÓN DE AUDIO MP3 =====
+        const audioFiles = {
+            saludoInicial: document.getElementById('saludoInicial'),
+            mensaje1: document.getElementById('mensaje1Ejercicios'),
+            mensaje2: document.getElementById('mensaje2Ejercicios'),
+            mensaje3: document.getElementById('mensaje3Ejercicios'),
+            mensaje4: document.getElementById('mensaje4Ejercicios'),
+            correcto: document.getElementById('respuestaCorrecta'),
+            error1: document.getElementById('primerError'),
+            error2: document.getElementById('segundoError'),
+            lolograste: document.getElementById('loLograste')
+        };
+
+        function playAudio(audioKey) {
+            if (audioFiles[audioKey]) {
+                audioFiles[audioKey].currentTime = 0;
+                audioFiles[audioKey].play().catch(err => console.log('Error al reproducir audio:', err));
+            }
+        }
+
+        const bgMusic = document.getElementById('bgMusic');
+        const clickSoundEl = document.getElementById('clickSound');
+        const successSoundEl = document.getElementById('successSound');
+        const hoverSoundEl = document.getElementById('hoverSound');
+
+        let musicOn = false;
+        let audioUnlocked = false;
+
+        function unlockAudio() {
+            if (audioUnlocked) return;
+            [clickSoundEl, successSoundEl, hoverSoundEl].forEach(a => {
+                a.volume = 0;
+                const p = a.play();
+                if (p) p.then(() => { a.pause(); a.currentTime = 0; a.volume = 1; }).catch(()=>{});
+            });
+            audioUnlocked = true;
+        }
+
+        document.addEventListener('pointerdown', unlockAudio, { once: true });
+        document.addEventListener('keydown', unlockAudio, { once: true });
+
+        function toggleMusic() {
+            unlockAudio();
+            if (!musicOn) {
+                bgMusic.volume = 0.1;
+                bgMusic.play().catch(() => {});
+                document.getElementById('musicToggle').innerText = '🎵';
+            } else {
+                bgMusic.pause();
+                document.getElementById('musicToggle').innerText = '🔇';
+            }
+            musicOn = !musicOn;
+        }
+
+        function playSound(type) {
+            if (!audioUnlocked) return;
+            try {
+                if (type === 'click') { clickSoundEl.currentTime=0; clickSoundEl.volume=0.8; clickSoundEl.play().catch(()=>{}); }
+                if (type === 'success') { successSoundEl.currentTime=0; successSoundEl.volume=0.8; successSoundEl.play().catch(()=>{}); }
+                if (type === 'hover') { hoverSoundEl.currentTime=0; hoverSoundEl.volume=0.2; hoverSoundEl.play().catch(()=>{}); }
+            } catch (e) {}
+        }
+
+        function wireUiSounds() {
+            document.querySelectorAll('.block-card, .btn-action, .checklist-item, .traffic-row, .fede-avatar-large').forEach(el => {
+                if (el.dataset.sound === '1') return;
+                el.dataset.sound = '1';
+                el.addEventListener('mouseenter', () => playSound('hover'));
+                el.addEventListener('click', () => playSound('click'));
+            });
+        }
+
+        window.addEventListener('load', wireUiSounds);
+
+        // ===== NORMALIZACIÓN DE TEXTO =====
+        function normalizar(txt) {
+            return txt
+                .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+                .toLowerCase();
+        }
+
+        // ===== ACTIVIDADES: MÓDULO – NEONATOLOGÍA Y GERONTOLOGÍA DEL ANIMAL (v2) =====
+const modules = {
+
+  // ===================== SÍNTESIS =====================
+  sintesis: [
+    {
+      type: 'traffic',
+      badge: 'Etapas',
+      title: 'Extremos de la vida',
+      instruction: 'Marca en verde las afirmaciones correctas sobre neonatos y geriátricos.',
+      items: [
+        { text: 'Son etapas con mayor dependencia del cuidador', color: 'green' },
+        { text: 'Tienen menor capacidad para tolerar cambios bruscos', color: 'green' },
+        { text: 'Requieren menos controles que un adulto sano', color: 'red' },
+        { text: 'Necesitan planes de cuidado específicos', color: 'green' }
+      ],
+      tutor: 'Imaginá un “inicio” y un “cierre” del ciclo vital, ambos muy sensibles a cualquier cambio.',
+      explanation: 'Neonatos y animales mayores comparten alta vulnerabilidad y necesidad de atención personalizada.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Neonatos',
+      title: 'Características del neonato',
+      instruction: 'Selecciona características típicas de neonatos.',
+      items: [
+        { text: 'Dependencia total de adultos para alimentación y calor', correct: true },
+        { text: 'Capacidad limitada para regular la temperatura corporal', correct: true },
+        { text: 'Sistema inmune y digestivo en desarrollo', correct: true },
+        { text: 'Necesidad de vigilancia frecuente de succión y peso', correct: true }
+      ],
+      tutor: 'Pensá en el neonato como un paciente que no puede resolver nada por sí mismo.',
+      explanation: 'La supervivencia neonatal depende de cuidados constantes de alimentación, calor e higiene.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Gerontes',
+      title: 'Características del geriátrico',
+      instruction: 'Marca en verde las afirmaciones correctas.',
+      items: [
+        { text: 'Puede presentar disminución de visión y audición', color: 'green' },
+        { text: 'Tiene mayor probabilidad de enfermedades crónicas', color: 'green' },
+        { text: 'Siempre mantiene la misma fuerza que en la juventud', color: 'red' },
+        { text: 'Puede necesitar ayuda para actividades cotidianas', color: 'green' }
+      ],
+      tutor: 'El envejecimiento se nota tanto en el cuerpo como en la conducta diaria.',
+      explanation: 'Los animales geriátricos suelen requerir adaptaciones en entorno, dieta y rutina.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Comparación',
+      title: 'Neonato vs geriátrico',
+      instruction: 'Selecciona diferencias y similitudes clave.',
+      items: [
+        { text: 'Ambos requieren más controles que un adulto sano', correct: true },
+        { text: 'El neonato está en crecimiento, el geriátrico en desgaste progresivo', correct: true },
+        { text: 'Los riesgos ante infecciones y deshidratación son elevados en ambos', correct: true },
+        { text: 'Las necesidades nutricionales son distintas en calidad y cantidad', correct: true }
+      ],
+      tutor: 'Son extremos opuestos, pero ambos necesitan acompañamiento cercano.',
+      explanation: 'El manejo adecuado se adapta a la fisiología de cada etapa.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Alertas neonatales',
+      title: 'Signos de alarma en neonatos',
+      instruction: 'Marca en verde los signos que te deben preocupar.',
+      items: [
+        { text: 'Succión débil o ausencia de interés por mamar', color: 'green' },
+        { text: 'Llanto continuo, debilidad o casi no moverse', color: 'green' },
+        { text: 'Temperatura corporal fría al tacto', color: 'green' },
+        { text: 'Sueño tranquilo con buena ganancia de peso', color: 'red' }
+      ],
+      tutor: 'Las señales de alarma suelen ser cambios en comportamiento, temperatura y alimentación.',
+      explanation: 'Los neonatos pueden descompensarse rápido si no se detectan estos signos.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Alertas gerontes',
+      title: 'Signos de alarma en geriátricos',
+      instruction: 'Selecciona signos que requieren consulta.',
+      items: [
+        { text: 'Pérdida de peso o apetito', correct: true },
+        { text: 'Dificultad para moverse o levantarse', correct: true },
+        { text: 'Cambios marcados en conducta o sueño', correct: true },
+        { text: 'Aumento llamativo de sed y orina', correct: true }
+      ],
+      tutor: 'Los pequeños cambios en animales mayores pueden ser pistas de problemas importantes.',
+      explanation: 'La vigilancia en geriatría se centra en peso, movilidad, conducta y eliminaciones.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Ambiente',
+      title: 'Entorno seguro',
+      instruction: 'Marca en verde las condiciones adecuadas de entorno.',
+      items: [
+        { text: 'Temperatura estable y superficies antideslizantes', color: 'green' },
+        { text: 'Escaleras y obstáculos sin adaptaciones', color: 'red' },
+        { text: 'Cama cómoda, limpia y de fácil acceso', color: 'green' },
+        { text: 'Ambiente muy ruidoso y poco predecible', color: 'red' }
+      ],
+      tutor: 'Un buen entorno reduce riesgos físicos y estrés en cualquier etapa.',
+      explanation: 'La ergonomía del espacio es clave para neonatos y geriátricos.'
+    }
+  ],
+
+  // ===================== ANÁLISIS CRÍTICO =====================
+  analisis: [
+    {
+      type: 'text',
+      badge: 'Riesgo',
+      title: 'Por qué son pacientes frágiles',
+      instruction: 'Explica con tus palabras por qué los neonatos y los geriátricos se consideran pacientes frágiles.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        return (
+          (v.includes('vulnerab') || v.includes('fragil') || v.includes('riesgo')) &&
+          (v.includes('defensa') || v.includes('inmun') || v.includes('enfermed')) &&
+          (v.includes('cuidado') || v.includes('atencion') || v.includes('control'))
+        );
+      },
+      tutor: 'Mencioná al menos un aspecto físico (salud) y uno relacionado con los cuidados.',
+      explanation: 'La menor reserva funcional hace que cualquier problema afecte más a estos pacientes.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Errores',
+      title: 'Errores comunes en neonatos',
+      instruction: 'Selecciona errores que se deben evitar con neonatos.',
+      items: [
+        { text: 'Usar cualquier leche sin considerar la especie', correct: true },
+        { text: 'Calentarlos de forma brusca o con fuentes directas muy calientes', correct: true },
+        { text: 'No llevar registro de peso y tomas diarias', correct: true },
+        { text: 'Despertarlos constantemente sin necesidad para manipularlos', correct: true }
+      ],
+      tutor: 'Los errores suelen venir de improvisar sin considerar su sensibilidad.',
+      explanation: 'El manejo inadecuado de temperatura y alimentación es especialmente peligroso.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Entorno geriátrico',
+      title: 'Adaptar la casa al animal mayor',
+      instruction: 'Marca en verde las adaptaciones correctas.',
+      items: [
+        { text: 'Colocar alfombras o superficies antideslizantes', color: 'green' },
+        { text: 'Permitir que suba y baje de lugares altos sin ayuda', color: 'red' },
+        { text: 'Ajustar altura de comederos y cama si le cuesta agacharse', color: 'green' },
+        { text: 'Organizar espacios para que tenga rutas de movimiento claras', color: 'green' }
+      ],
+      tutor: 'El objetivo es que se mueva con la menor dificultad posible.',
+      explanation: 'Las barreras del entorno pueden empeorar dolor, caídas y estrés.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Estimulación',
+      title: 'Estimulación adecuada',
+      instruction: 'Selecciona formas de estimulación acordes a estas etapas.',
+      items: [
+        { text: 'Estimulación suave y progresiva en cachorros', correct: true },
+        { text: 'Ejercicios de baja intensidad y juegos tranquilos en geriátricos', correct: true },
+        { text: 'Evitar ruidos intensos y sobresaltos', correct: true },
+        { text: 'Respetar tiempos de descanso frecuentes', correct: true }
+      ],
+      tutor: 'Tanto el exceso como la falta de estímulos pueden ser perjudiciales.',
+      explanation: 'La estimulación debe acompañar el desarrollo o mantenimiento sin agotar al animal.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Dolor',
+      title: 'Reconocer dolor en geriátricos',
+      instruction: 'Marca en verde signos compatibles con dolor crónico.',
+      items: [
+        { text: 'Dificultad para levantarse o acostarse', color: 'green' },
+        { text: 'Evitar subir a lugares donde antes subía', color: 'green' },
+        { text: 'Cambios de carácter al ser tocado', color: 'green' },
+        { text: 'Jugar y moverse igual que antes, sin cambios', color: 'red' }
+      ],
+      tutor: 'Muchos signos de dolor se confunden con “cosas de la edad”.',
+      explanation: 'Detectar dolor permite ajustar tratamientos y mejorar calidad de vida.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Controles',
+      title: 'Controles recomendados',
+      instruction: 'Selecciona controles importantes para estas etapas.',
+      items: [
+        { text: 'Seguimiento del peso y crecimiento en neonatos', correct: true },
+        { text: 'Revisiones periódicas completas en geriátricos', correct: true },
+        { text: 'Chequeos de laboratorio según la indicación profesional', correct: true },
+        { text: 'Esperar a controles solo cuando hay síntomas graves', correct: false }
+      ],
+      tutor: 'Los controles permiten adelantarse a problemas, no solo reaccionar.',
+      explanation: 'La medicina preventiva es esencial en neonatología y gerontología.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Tutor',
+      title: 'Rol del tutor',
+      instruction: 'Marca en verde las afirmaciones correctas.',
+      items: [
+        { text: 'Es quien ve primero los cambios sutiles', color: 'green' },
+        { text: 'No necesita recibir formación sobre cuidados especiales', color: 'red' },
+        { text: 'Participa activamente en medicación, alimentación y ambiente', color: 'green' },
+        { text: 'Debe comunicar dudas y dificultades al equipo veterinario', color: 'green' }
+      ],
+      tutor: 'El trabajo con neonatos y geriátricos es un trabajo en equipo con la familia.',
+      explanation: 'La comunicación con el tutor es fundamental para un buen seguimiento.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Emoción',
+      title: 'Aspecto emocional',
+      instruction: 'Selecciona enunciados correctos sobre el componente emocional del ciclo de vida.',
+      items: [
+        { text: 'El tutor puede sentir miedo o angustia en estas etapas', correct: true },
+        { text: 'Los cambios de conducta pueden generar preocupación', correct: true },
+        { text: 'La información clara reduce ansiedad', correct: true },
+        { text: 'Ignorar las emociones del tutor mejora la relación', correct: false }
+      ],
+      tutor: 'Cuidar al animal implica también acompañar a su familia.',
+      explanation: 'La empatía y la educación mejoran la adherencia al plan de cuidados.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Destete',
+      title: 'Destete adecuado',
+      instruction: 'Marca en verde las ideas correctas sobre destete.',
+      items: [
+        { text: 'Debe hacerse de forma gradual', color: 'green' },
+        { text: 'Incluye la introducción progresiva de alimento sólido adecuado', color: 'green' },
+        { text: 'Es mejor separar a los cachorros lo antes posible para que se independicen', color: 'red' },
+        { text: 'Debe considerar desarrollo físico y comportamiento', color: 'green' }
+      ],
+      tutor: 'Un buen destete favorece salud física y equilibrio conductual.',
+      explanation: 'El momento y la forma del destete influyen en el desarrollo futuro.'
+    },
+    {
+      type: 'text',
+      badge: 'Reflexión',
+      title: 'Acompañar todas las etapas',
+      instruction: 'Escribe brevemente cómo se puede acompañar al animal y al tutor desde el nacimiento hasta la vejez.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        return (
+          (v.includes('prevenc') || v.includes('control') || v.includes('chequeo')) &&
+          (v.includes('educa') || v.includes('orient') || v.includes('acompa')) &&
+          (v.includes('neonato') || v.includes('cachorro') || v.includes('geriatr'))
+        );
+      },
+      tutor: 'Pensá en prevención, educación continua y apoyo emocional en cada etapa.',
+      explanation: 'El enfoque integral abarca todo el ciclo de vida y no solo momentos de enfermedad.'
+    }
+  ],
+
+  // ===================== ESCENARIOS =====================
+  escenarios: [
+    {
+      type: 'text',
+      badge: 'Huérfanos',
+      title: 'Camada sin madre',
+      instruction: 'Una camada de cachorros queda huérfana a los pocos días. Describe cómo organizarías calor, alimentación y limpieza en las primeras 24 horas.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        return (
+          (v.includes('temperat') || v.includes('calor') || v.includes('incub') || v.includes('caja')) &&
+          (v.includes('leche') || v.includes('formula') || v.includes('tomas')) &&
+          (v.includes('higien') || v.includes('limp') || v.includes('estimular eliminacion'))
+        );
+      },
+      tutor: 'Pensá en reemplazar las funciones de la madre: calor, comida, higiene y protección.',
+      explanation: 'Los neonatos huérfanos requieren un plan intensivo de cuidados coordinados.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Caída geriátrica',
+      title: 'Caída de un animal mayor',
+      instruction: 'Un perro geriátrico se cae al bajar del sillón. Marca en verde las acciones adecuadas.',
+      items: [
+        { text: 'Evaluar si hay dolor, cojeras o cambios de conducta', color: 'green' },
+        { text: 'Registrar el incidente y la hora', color: 'green' },
+        { text: 'No decir nada si parece “levantarse solo”', color: 'red' },
+        { text: 'Comentar el hecho al equipo veterinario', color: 'green' }
+      ],
+      tutor: 'Las caídas en mayores nunca deben tomarse a la ligera.',
+      explanation: 'Una caída puede agravar problemas articulares o neurológicos ya existentes.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Desorientación',
+      title: 'Desorientación nocturna',
+      instruction: 'Un perro mayor deambula y vocaliza de noche. Selecciona pasos lógicos.',
+      items: [
+        { text: 'Registrar cuándo y con qué frecuencia ocurre', correct: true },
+        { text: 'Observar si hay otros cambios de memoria o conducta', correct: true },
+        { text: 'Mantener rutinas más predecibles y calmadas', correct: true },
+        { text: 'Consultar por posible deterioro cognitivo', correct: true }
+      ],
+      tutor: 'Los cambios nocturnos pueden ser parte de un síndrome cognitivo.',
+      explanation: 'La desorientación puede indicar alteraciones neurológicas o de ansiedad.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Hipotermia',
+      title: 'Neonato frío y débil',
+      instruction: 'Uno de los cachorros se nota frío y con poca fuerza. Marca en verde las acciones correctas.',
+      items: [
+        { text: 'Calentarlo de forma gradual con fuentes indirectas de calor', color: 'green' },
+        { text: 'Vigilar la temperatura para no sobrecalentar', color: 'green' },
+        { text: 'Ofrecerle mucha leche de golpe inmediatamente', color: 'red' },
+        { text: 'Consultar rápido si no responde al recalentamiento', color: 'green' }
+      ],
+      tutor: 'Primero se estabiliza temperatura y luego se piensa en alimentación.',
+      explanation: 'La hipotermia reduce la capacidad de succionar y la función orgánica.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Incontinencia',
+      title: 'Incontinencia en un geriátrico',
+      instruction: 'Un gato mayor comienza a orinar fuera de la bandeja. Selecciona acciones apropiadas.',
+      items: [
+        { text: 'Descartar causas médicas con una consulta', correct: true },
+        { text: 'Revisar accesibilidad, número y limpieza de las bandejas', correct: true },
+        { text: 'Registrar dónde y con qué frecuencia ocurre', correct: true },
+        { text: 'Evitar castigos, porque aumentan el estrés', correct: true }
+      ],
+      tutor: 'La incontinencia puede ser médica, ambiental o cognitiva, y hay que explorar todas las opciones.',
+      explanation: 'Cambios en eliminaciones suelen ser signos tempranos de enfermedad o incomodidad.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Tutor emocional',
+      title: 'Tutor angustiado',
+      instruction: 'El tutor se angustia al ver que su perro envejece. Marca en verde las respuestas adecuadas.',
+      items: [
+        { text: 'Escuchar y validar sus emociones', color: 'green' },
+        { text: 'Decir que “no hay nada que hacer, es normal”', color: 'red' },
+        { text: 'Explicar que se pueden hacer ajustes para mejorar calidad de vida', color: 'green' },
+        { text: 'Proponer un plan de cuidados adaptados a la edad', color: 'green' }
+      ],
+      tutor: 'Acompañar al tutor es parte importante del trabajo en gerontología.',
+      explanation: 'La contención emocional favorece la adherencia a los cuidados recomendados.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Socialización',
+      title: 'Socialización temprana',
+      instruction: 'Una camada comienza a explorar. Selecciona buenas prácticas.',
+      items: [
+        { text: 'Exponerlos gradualmente a sonidos y estímulos cotidianos', correct: true },
+        { text: 'Permitir experiencias positivas con personas y animales sanos', correct: true },
+        { text: 'Evitar situaciones traumáticas o forzadas', correct: true },
+        { text: 'Respetar tiempos de descanso entre experiencias nuevas', correct: true }
+      ],
+      tutor: 'La socialización bien manejada previene muchos problemas de conducta.',
+      explanation: 'Las experiencias tempranas influyen en la estabilidad emocional futura.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Medicaciones',
+      title: 'Múltiples medicaciones en geriátrico',
+      instruction: 'Un perro mayor recibe varios fármacos. Marca en verde las prácticas correctas.',
+      items: [
+        { text: 'Organizar los horarios y anotar cada toma', color: 'green' },
+        { text: 'Modificar dosis según “cómo lo ve” el tutor, sin consultar', color: 'red' },
+        { text: 'Comprobar periódicamente si hay efectos adversos', color: 'green' },
+        { text: 'Avisar al equipo ante cualquier cambio llamativo', color: 'green' }
+      ],
+      tutor: 'La polimedicación requiere orden y vigilancia constante.',
+      explanation: 'Los errores de medicación tienen más impacto en animales mayores.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Fin de vida',
+      title: 'Acompañar el final de vida',
+      instruction: 'Selecciona elementos que suelen formar parte del acompañamiento en fin de vida.',
+      items: [
+        { text: 'Control de dolor y malestar físico', correct: true },
+        { text: 'Adaptación del entorno para máximo confort', correct: true },
+        { text: 'Apoyo al tutor en decisiones difíciles', correct: true },
+        { text: 'Comunicación clara sobre pronóstico y opciones', correct: true }
+      ],
+      tutor: 'El objetivo es ofrecer dignidad y bienestar hasta el final.',
+      explanation: 'El enfoque paliativo contempla tanto al animal como a su familia.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Prevención',
+      title: 'Prevención a lo largo de la vida',
+      instruction: 'Marca en verde ideas que relacionan neonatología, adultez y gerontología.',
+      items: [
+        { text: 'Los buenos cuidados tempranos influyen en cómo se envejece', color: 'green' },
+        { text: 'La prevención solo es importante en animales adultos', color: 'red' },
+        { text: 'Los planes de salud deben ajustarse con la edad', color: 'green' },
+        { text: 'Controles periódicos permiten detectar cambios en cualquier etapa', color: 'green' }
+      ],
+      tutor: 'Pensá el cuidado como una línea continua desde el nacimiento hasta la vejez.',
+      explanation: 'La prevención sostenida mejora la calidad y la duración de la vida del animal.'
+    }
+  ],
+
+  // ===================== PRÁCTICA =====================
+  practica: [
+    {
+      type: 'checklist',
+      badge: 'Registro neonatos',
+      title: 'Registro en camadas',
+      instruction: 'Selecciona datos que deberías registrar en una camada.',
+      items: [
+        { text: 'Peso diario de cada cría', correct: true },
+        { text: 'Frecuencia y calidad de la succión', correct: true },
+        { text: 'Temperatura del ambiente y del nido', correct: true },
+        { text: 'Observaciones de comportamiento y vocalización', correct: true }
+      ],
+      tutor: 'Los registros permiten ver la evolución real y no solo impresiones.',
+      explanation: 'La documentación detallada ayuda a detectar problemas tempranos.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Plan geriátrico',
+      title: 'Plan básico para geriátricos',
+      instruction: 'Marca en verde los componentes de un plan de cuidados para animales mayores.',
+      items: [
+        { text: 'Controles clínicos regulares', color: 'green' },
+        { text: 'Revisión de dieta y peso objetivo', color: 'green' },
+        { text: 'Programa de ejercicio suave y frecuente', color: 'green' },
+        { text: 'Ignorar pequeños cambios por considerarlos “normales”', color: 'red' }
+      ],
+      tutor: 'Un plan escrito facilita la organización de la familia y del equipo.',
+      explanation: 'Los planes estructurados mejoran seguimiento y adherencia.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Entrevista neonatos',
+      title: 'Entrevista a tutores de camadas',
+      instruction: 'Selecciona preguntas útiles para una entrevista inicial.',
+      items: [
+        { text: 'Tipo de alimento que reciben y frecuencia de las tomas', correct: true },
+        { text: 'Condiciones de temperatura y limpieza del área', correct: true },
+        { text: 'Si observan diferencias de tamaño o conducta entre crías', correct: true },
+        { text: 'Qué dudas y miedos tienen sobre el cuidado', correct: true }
+      ],
+      tutor: 'La entrevista te permite ajustar consejos a cada realidad.',
+      explanation: 'La recopilación de información orienta la educación al tutor.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Entrevista geriátrica',
+      title: 'Entrevista a tutores de geriátricos',
+      instruction: 'Marca en verde preguntas clave.',
+      items: [
+        { text: 'Cambios en apetito, peso y actividad', color: 'green' },
+        { text: 'Dificultades para moverse o subir/bajar', color: 'green' },
+        { text: 'Cambios en eliminaciones y hábitos de sueño', color: 'green' },
+        { text: 'Evitar preguntar por comportamiento nocturno', color: 'red' }
+      ],
+      tutor: 'Conocer la rutina diaria muestra el impacto real del envejecimiento.',
+      explanation: 'Las entrevistas detalladas complementan la exploración clínica.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Material',
+      title: 'Material educativo',
+      instruction: 'Selecciona materiales útiles para tutores.',
+      items: [
+        { text: 'Listas de signos de alarma por etapa', correct: true },
+        { text: 'Guías de cuidados diarios para neonatos y mayores', correct: true },
+        { text: 'Recomendaciones de adaptación del hogar', correct: true },
+        { text: 'Información de contacto para urgencias', correct: true }
+      ],
+      tutor: 'El material escrito refuerza lo que se conversa en la consulta.',
+      explanation: 'Guías y hojas informativas mejoran la comprensión y el recuerdo.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Rol asistente',
+      title: 'Rol del asistente',
+      instruction: 'Marca en verde tareas propias del asistente en estas áreas.',
+      items: [
+        { text: 'Observar y registrar cambios en neonatos y geriátricos', color: 'green' },
+        { text: 'Educar a tutores sobre cuidados básicos', color: 'green' },
+        { text: 'Indicar tratamientos complejos sin supervisión profesional', color: 'red' },
+        { text: 'Colaborar en la implementación de planes de cuidado', color: 'green' }
+      ],
+      tutor: 'Tu papel es clave para que el plan se haga realidad día a día.',
+      explanation: 'El asistente actúa como enlace entre el equipo clínico y la familia.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Prevención',
+      title: 'Prevención continua',
+      instruction: 'Selecciona acciones preventivas relacionadas con neonatos y geriátricos.',
+      items: [
+        { text: 'Planificar controles desde edades tempranas', correct: true },
+        { text: 'Mantener peso y nutrición adecuados a cada etapa', correct: true },
+        { text: 'Ajustar ejercicio y entorno según capacidades físicas', correct: true },
+        { text: 'Revisar medicaciones y su necesidad a lo largo del tiempo', correct: true }
+      ],
+      tutor: 'La prevención acompañada en el tiempo mejora cómo se llega a la vejez.',
+      explanation: 'Los ajustes continuos influyen en la evolución general de la salud.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Comunicación',
+      title: 'Comunicación en temas sensibles',
+      instruction: 'Marca en verde estrategias adecuadas en conversaciones difíciles.',
+      items: [
+        { text: 'Usar un lenguaje claro y comprensible', color: 'green' },
+        { text: 'Permitir y respetar las emociones del tutor', color: 'green' },
+        { text: 'Minimizar el problema para evitar que se preocupe', color: 'red' },
+        { text: 'Responder preguntas y chequear si se entendió la información', color: 'green' }
+      ],
+      tutor: 'La forma en que se comunica es clave en neonatología y gerontología.',
+      explanation: 'La buena comunicación fortalece la alianza entre equipo y familia.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Autoevaluación',
+      title: 'Autoevaluación del asistente',
+      instruction: 'Selecciona preguntas para revisar tu propio trabajo.',
+      items: [
+        { text: '¿Registré adecuadamente los cambios observados?', correct: true },
+        { text: '¿Comuniqué a tiempo los signos de alarma?', correct: true },
+        { text: '¿Brindé información clara y empática al tutor?', correct: true },
+        { text: '¿Busqué actualizarme sobre cuidados en estas etapas?', correct: true }
+      ],
+      tutor: 'La autoevaluación te ayuda a mejorar cada guardia.',
+      explanation: 'Reflexionar sobre la práctica aumenta la calidad de la atención.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Cierre',
+      title: 'Sentido del módulo',
+      instruction: 'Marca en verde ideas que resumen el objetivo del módulo.',
+      items: [
+        { text: 'Comprender la vulnerabilidad en inicio y final de la vida', color: 'green' },
+        { text: 'Aplicar cuidados específicos según la etapa', color: 'green' },
+        { text: 'Ignorar el aspecto emocional del tutor', color: 'red' },
+        { text: 'Integrar prevención, acompañamiento y calidad de vida', color: 'green' }
+      ],
+      tutor: 'Tené presentes estos puntos al trabajar con pacientes muy jóvenes o muy mayores.',
+      explanation: 'El módulo busca una mirada integral del ciclo vital del animal.'
+    }
+  ]
+};
+
+        let currentModule = '';
+        let currentIndex = 0;
+        let attemptCount = 0;
+        let lastAudioModule = null;
+
+        // ===== MAPEO DE MÓDULOS A AUDIOS =====
+        const moduloAudioMap = {
+            'sintesis': 'mensaje1',
+            'analisis': 'mensaje2',
+            'escenarios': 'mensaje3',
+            'practica': 'mensaje4'
+        };
+
+        function startModule(id) {
+            playSound('click');
+            currentModule = id;
+            currentIndex = 0;
+            attemptCount = 0;
+            lastAudioModule = id;
+
+            // Reproducir el audio del módulo correspondiente
+            const audioKey = moduloAudioMap[id];
+            if (audioKey) {
+                playAudio(audioKey);
+            }
+
+            document.getElementById('selectionScreen').style.display = 'none';
+            document.getElementById('activityScreen').classList.add('active');
+
+            setTimeout(loadActivity, 300);
+        }
+
+        function loadActivity() {
+            attemptCount = 0;
+
+            if (currentIndex >= modules[currentModule].length) {
+                // Reproducir "lolograste.mp3" al terminar TODAS las preguntas
+                playAudio('lolograste');
+                playSound('success');
+                alert('¡Excelente! Completaste este bloque.');
+                setTimeout(() => {
+                    location.reload();
+                }, 2000);
+                return;
+            }
+
+            const data = modules[currentModule][currentIndex];
+            const container = document.getElementById('activityContainer');
+
+            const msg = `Pregunta ${currentIndex + 1} de ${modules[currentModule].length}: ${data.tutor}`;
+            document.getElementById('tutorMessage').innerText = msg;
+
+            let html = `<span class="act-badge">${data.badge}</span>
+                        <h2 class="act-title">${data.title}</h2>
+                        <p class="act-instruction">${data.instruction}</p>`;
+
+            if (data.type === 'text') {
+                html += `<textarea id="txtInput" class="student-input" placeholder="Escribe tu respuesta con tus palabras..."></textarea>`;
+            } else if (data.type === 'blanks') {
+                html += `<div style="font-size:1.2rem; line-height:2.5;">`;
+                data.blanks.forEach((b, i) => {
+                    html += `${i + 1}. <input type="text" class="fill-input" data-ans="${b}"> <br>`;
+                });
+                html += `</div>`;
+            } else if (data.type === 'traffic') {
+                data.items.forEach((item, i) => {
+                    html += `<div class="traffic-row" id="row-${i}">
+                                <span>${item.text}</span>
+                                <div style="display:flex; gap:10px;">
+                                    <div class="traffic-btn bg-green" onclick="selTraffic(${i}, 'green')"></div>
+                                    <div class="traffic-btn bg-yellow" onclick="selTraffic(${i}, 'yellow')"></div>
+                                    <div class="traffic-btn bg-red" onclick="selTraffic(${i}, 'red')"></div>
+                                </div>
+                            </div>`;
+                });
+            } else if (data.type === 'checklist') {
+                data.items.forEach((item) => {
+                    html += `<div class="checklist-item" onclick="toggleCheck(this)" data-correct="${item.correct}">
+                                <div class="check-box"></div>
+                                <span>${item.text}</span>
+                            </div>`;
+                });
+            }
+
+            html += `<div id="feedback" class="feedback-area"></div>
+                     <button id="btnCheck" class="btn-action" onclick="validate()">Verificar respuesta</button>
+                     <button class="btn-action btn-back" onclick="location.reload()">Salir al menú</button>`;
+
+            container.innerHTML = html;
+            wireUiSounds();
+        }
+
+        let trafficAns = {};
+
+        function selTraffic(idx, color) {
+            trafficAns[idx] = color;
+            const row = document.getElementById(`row-${idx}`);
+            row.querySelectorAll('.traffic-btn').forEach(b => b.classList.remove('active'));
+            row.querySelector(`.bg-${color}`).classList.add('active');
+            playSound('click');
+        }
+
+        function toggleCheck(el) {
+            el.classList.toggle('selected');
+            el.querySelector('.check-box').innerText = el.classList.contains('selected') ? '✓' : '';
+
+            if (el.classList.contains('selected')) {
+                el.style.borderColor = 'var(--ficde-naranja)';
+                el.querySelector('.check-box').style.background = 'var(--ficde-naranja)';
+                el.querySelector('.check-box').style.borderColor = 'var(--ficde-naranja)';
+                el.querySelector('.check-box').style.color = 'white';
+            } else {
+                el.style.borderColor = 'transparent';
+                el.querySelector('.check-box').style.background = 'transparent';
+                el.querySelector('.check-box').style.borderColor = '#ccc';
+            }
+
+            playSound('click');
+        }
+
+        function validate() {
+            const data = modules[currentModule][currentIndex];
+            const feedback = document.getElementById('feedback');
+            let isCorrect = false;
+
+            if (data.type === 'text') {
+                const val = document.getElementById('txtInput').value;
+                isCorrect = data.validation(val);
+            } else if (data.type === 'blanks') {
+                const inputs = document.querySelectorAll('.fill-input');
+                let hits = 0;
+                inputs.forEach(inp => {
+                    const v = normalizar(inp.value);
+                    const ans = normalizar(inp.dataset.ans);
+                    if (v.length > 1 && ans.startsWith(v.slice(0, Math.max(2, Math.min(v.length, ans.length))))) hits++;
+                });
+                isCorrect = (hits === data.blanks.length);
+            } else if (data.type === 'traffic') {
+                let hits = 0;
+                data.items.forEach((item, i) => { if (trafficAns[i] === item.color) hits++; });
+                isCorrect = (hits === data.items.length);
+            } else if (data.type === 'checklist') {
+                let correct = true;
+                document.querySelectorAll('.checklist-item').forEach(item => {
+                    const sel = item.classList.contains('selected');
+                    const should = item.dataset.correct === 'true';
+                    if (sel !== should) correct = false;
+                });
+                isCorrect = correct;
+            }
+
+            feedback.style.display = 'block';
+
+            if (isCorrect) {
+                playAudio('correcto');
+                playSound('success');
+                feedback.className = 'feedback-area feedback-success';
+                feedback.innerHTML = `<strong>¡Muy bien!</strong><br>${data.explanation}`;
+                document.getElementById('btnCheck').innerText = 'Siguiente pregunta →';
+                document.getElementById('btnCheck').onclick = () => { currentIndex++; loadActivity(); };
+            } else {
+                attemptCount++;
+
+                if (attemptCount < 2) {
+                    playAudio('error1');
+                    feedback.className = 'feedback-area feedback-retry';
+                    feedback.innerHTML = `<strong>Buen intento.</strong> Revisá tu respuesta. Pista: ${data.tutor}`;
+                } else {
+                    playAudio('error2');
+                    feedback.className = 'feedback-area feedback-fail';
+                    feedback.innerHTML = `<strong>No pasa nada, aprendamos juntos:</strong><br>${data.explanation}`;
+                    document.getElementById('btnCheck').innerText = 'Entendido, continuar →';
+                    document.getElementById('btnCheck').onclick = () => { currentIndex++; loadActivity(); };
+                }
+            }
+        }
+
+        function replayTutorMessage() {
+            // Replay del último audio de módulo reproducido
+            if (lastAudioModule) {
+                const audioKey = moduloAudioMap[lastAudioModule];
+                if (audioKey) {
+                    playAudio(audioKey);
+                }
+            }
+        }
+    </script>
+<script>
+/* 🐾 HUELLAS SOLO EN PANTALLA INICIAL */
+let lastHuella = 0;
+
+document.addEventListener("mousemove", (e) => {
+    // SOLO cuando está visible la pantalla de selección
+    const inicio = document.getElementById("selectionScreen");
+    if (!inicio || inicio.style.display === "none") return;
+
+    const now = Date.now();
+    if (now - lastHuella < 140) return; // velocidad suave
+    lastHuella = now;
+
+    const huella = document.createElement("span");
+    huella.className = "huella";
+    huella.textContent = "🐾";
+
+    huella.style.left = (e.clientX + 4) + "px";
+    huella.style.top = (e.clientY + 4) + "px";
+
+    document.body.appendChild(huella);
+
+    setTimeout(() => {
+        huella.remove();
+    }, 2800);
+});
+</script>
+</body>
+</html>
