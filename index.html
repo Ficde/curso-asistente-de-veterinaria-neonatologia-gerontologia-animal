@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Espacio de Repaso - FICDE</title>
+    <title>Espacio de Repaso - MOD Gerontología</title>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
@@ -100,6 +100,7 @@
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
             gap: 20px;
+            justify-content: center;
         }
 
         .block-card {
@@ -110,6 +111,8 @@
             transition: all 0.3s ease;
             position: relative;
             border: 2px solid transparent;
+            max-width: 400px;
+            margin: 0 auto;
         }
 
         .block-card:hover {
@@ -128,7 +131,14 @@
 
         .block-title { color: var(--ficde-azul-dark); font-size: 1.3rem; font-weight: 700; margin-bottom: 10px; }
 
-        .block-desc { color: var(--texto-secundario); font-size: 0.9rem; line-height: 1.5; }
+        .block-desc { 
+            color: var(--texto-secundario); 
+            font-size: 0.9rem; 
+            line-height: 1.5; 
+            word-wrap: break-word;
+            word-break: break-word;
+            overflow-wrap: break-word;
+        }
 
         .activity-screen {
             display: none;
@@ -158,6 +168,9 @@
             margin-top: 20px;
             position: relative;
             text-align: left;
+            word-wrap: break-word;
+            word-break: break-word;
+            overflow-wrap: break-word;
         }
 
         .tutor-bubble::after {
@@ -191,7 +204,14 @@
 
         .act-title { font-size: 1.8rem; color: var(--ficde-azul-dark); margin: 15px 0; font-weight: 800; }
 
-        .act-instruction { font-size: 1.1rem; color: var(--texto-secundario); margin-bottom: 30px; }
+        .act-instruction { 
+            font-size: 1.1rem; 
+            color: var(--texto-secundario); 
+            margin-bottom: 30px; 
+            word-wrap: break-word;
+            word-break: break-word;
+            overflow-wrap: break-word;
+        }
 
         .student-input {
             width: 100%;
@@ -332,33 +352,11 @@
             .fede-avatar-large { width: 80px; height: 80px; }
             .tutor-bubble::after { display: none; }
         }
-/* 🐾 HUELLAS SUAVES FICDE */
-.huella {
-    position: fixed;
-    pointer-events: none;
-    font-size: 22px;
-    opacity: 0.85;
-    z-index: 9999;
-    color: var(--ficde-naranja);
-    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.35));
-    animation: huellaFade 2.8s ease-out forwards;
-}
-
-@keyframes huellaFade {
-    0% {
-        transform: scale(1) translateY(0);
-        opacity: 0.85;
-    }
-    100% {
-        transform: scale(0.75) translateY(24px);
-        opacity: 0;
-    }
-}
     </style>
 </head>
 
 <body>
-    <!-- AUDIOS MP3 - Todos en la misma carpeta -->
+    <!-- AUDIOS MP3 -->
     <audio id="bgMusic" loop preload="auto">
         <source src="chill-study-desk-focus-concentration-lofi-451180.mp3" type="audio/mpeg">
     </audio>
@@ -385,7 +383,7 @@
                 <img src="logo.png" alt="FICDE" class="logo-img" onerror="this.style.display='none'; document.getElementById('altLogo').style.display='block'">
                 <h2 id="altLogo" style="display:none; color:white; font-weight:800;">FICDE</h2>
             </div>
-            <div class="module-tag">Módulo Neonatología y Gerontología Animal</div>
+            <div class="module-tag">Módulo: Gerontología</div>
         </header>
 
         <div id="selectionScreen">
@@ -401,25 +399,25 @@
                 <div class="block-card" onclick="startModule('sintesis')">
                     <div class="block-icon">🧠</div>
                     <div class="block-title">Síntesis</div>
-                    <div class="block-desc">Neonatos y geriátricos: características, necesidades básicas y signos de alarma.</div>
+                    <div class="block-desc">Periodos etarios caninos y felinos, cuidados prenatales, reflejos neonatales, tipos de inmunidad y conceptos de gerontología.</div>
                 </div>
 
                 <div class="block-card" onclick="startModule('analisis')">
                     <div class="block-icon">🔍</div>
                     <div class="block-title">Análisis Crítico</div>
-                    <div class="block-desc">Vulnerabilidad, errores frecuentes, dolor, controles y rol del tutor.</div>
+                    <div class="block-desc">Síndrome del cachorro débil, fallos vacunales, riesgos de sarcomas, mitos de castración y efectos sistémicos de la vejez.</div>
                 </div>
 
                 <div class="block-card" onclick="startModule('escenarios')">
                     <div class="block-icon">🎬</div>
                     <div class="block-title">Escenarios</div>
-                    <div class="block-desc">Camadas huérfanas, caídas, desorientación, hipotermia, incontinencia y fin de vida.</div>
+                    <div class="block-desc">Manejo de huérfanos, estimulación de eliminación, socialización, parvovirus en ambiente y comportamiento senil.</div>
                 </div>
 
                 <div class="block-card" onclick="startModule('practica')">
                     <div class="block-icon">⚡</div>
                     <div class="block-title">Práctica</div>
-                    <div class="block-desc">Registros, planes de cuidado, entrevistas, educación y trabajo en equipo.</div>
+                    <div class="block-desc">Administración de sustitutos, uso de sondas, plan vacunal, test diagnósticos y examen físico.</div>
                 </div>
             </div>
         </div>
@@ -470,7 +468,7 @@
 
         function unlockAudio() {
             if (audioUnlocked) return;
-            [clickSoundEl, successSoundEl, hoverSoundEl].forEach(a => {
+            Object.values(audioFiles).forEach(a => {
                 a.volume = 0;
                 const p = a.play();
                 if (p) p.then(() => { a.pause(); a.currentTime = 0; a.volume = 1; }).catch(()=>{});
@@ -516,554 +514,552 @@
 
         // ===== NORMALIZACIÓN DE TEXTO =====
         function normalizar(txt) {
-            return txt
-                .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
-                .toLowerCase();
+            return txt.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
         }
 
-        // ===== ACTIVIDADES: MÓDULO – NEONATOLOGÍA Y GERONTOLOGÍA DEL ANIMAL (v2) =====
-const modules = {
-
-  // ===================== SÍNTESIS =====================
-  sintesis: [
-    {
-      type: 'traffic',
-      badge: 'Etapas',
-      title: 'Extremos de la vida',
-      instruction: 'Marca en verde las afirmaciones correctas sobre neonatos y geriátricos.',
-      items: [
-        { text: 'Son etapas con mayor dependencia del cuidador', color: 'green' },
-        { text: 'Tienen menor capacidad para tolerar cambios bruscos', color: 'green' },
-        { text: 'Requieren menos controles que un adulto sano', color: 'red' },
-        { text: 'Necesitan planes de cuidado específicos', color: 'green' }
-      ],
-      tutor: 'Imaginá un “inicio” y un “cierre” del ciclo vital, ambos muy sensibles a cualquier cambio.',
-      explanation: 'Neonatos y animales mayores comparten alta vulnerabilidad y necesidad de atención personalizada.'
-    },
-    {
-      type: 'checklist',
-      badge: 'Neonatos',
-      title: 'Características del neonato',
-      instruction: 'Selecciona características típicas de neonatos.',
-      items: [
-        { text: 'Dependencia total de adultos para alimentación y calor', correct: true },
-        { text: 'Capacidad limitada para regular la temperatura corporal', correct: true },
-        { text: 'Sistema inmune y digestivo en desarrollo', correct: true },
-        { text: 'Necesidad de vigilancia frecuente de succión y peso', correct: true }
-      ],
-      tutor: 'Pensá en el neonato como un paciente que no puede resolver nada por sí mismo.',
-      explanation: 'La supervivencia neonatal depende de cuidados constantes de alimentación, calor e higiene.'
-    },
-    {
-      type: 'traffic',
-      badge: 'Gerontes',
-      title: 'Características del geriátrico',
-      instruction: 'Marca en verde las afirmaciones correctas.',
-      items: [
-        { text: 'Puede presentar disminución de visión y audición', color: 'green' },
-        { text: 'Tiene mayor probabilidad de enfermedades crónicas', color: 'green' },
-        { text: 'Siempre mantiene la misma fuerza que en la juventud', color: 'red' },
-        { text: 'Puede necesitar ayuda para actividades cotidianas', color: 'green' }
-      ],
-      tutor: 'El envejecimiento se nota tanto en el cuerpo como en la conducta diaria.',
-      explanation: 'Los animales geriátricos suelen requerir adaptaciones en entorno, dieta y rutina.'
-    },
-    {
-      type: 'checklist',
-      badge: 'Comparación',
-      title: 'Neonato vs geriátrico',
-      instruction: 'Selecciona diferencias y similitudes clave.',
-      items: [
-        { text: 'Ambos requieren más controles que un adulto sano', correct: true },
-        { text: 'El neonato está en crecimiento, el geriátrico en desgaste progresivo', correct: true },
-        { text: 'Los riesgos ante infecciones y deshidratación son elevados en ambos', correct: true },
-        { text: 'Las necesidades nutricionales son distintas en calidad y cantidad', correct: true }
-      ],
-      tutor: 'Son extremos opuestos, pero ambos necesitan acompañamiento cercano.',
-      explanation: 'El manejo adecuado se adapta a la fisiología de cada etapa.'
-    },
-    {
-      type: 'traffic',
-      badge: 'Alertas neonatales',
-      title: 'Signos de alarma en neonatos',
-      instruction: 'Marca en verde los signos que te deben preocupar.',
-      items: [
-        { text: 'Succión débil o ausencia de interés por mamar', color: 'green' },
-        { text: 'Llanto continuo, debilidad o casi no moverse', color: 'green' },
-        { text: 'Temperatura corporal fría al tacto', color: 'green' },
-        { text: 'Sueño tranquilo con buena ganancia de peso', color: 'red' }
-      ],
-      tutor: 'Las señales de alarma suelen ser cambios en comportamiento, temperatura y alimentación.',
-      explanation: 'Los neonatos pueden descompensarse rápido si no se detectan estos signos.'
-    },
-    {
-      type: 'checklist',
-      badge: 'Alertas gerontes',
-      title: 'Signos de alarma en geriátricos',
-      instruction: 'Selecciona signos que requieren consulta.',
-      items: [
-        { text: 'Pérdida de peso o apetito', correct: true },
-        { text: 'Dificultad para moverse o levantarse', correct: true },
-        { text: 'Cambios marcados en conducta o sueño', correct: true },
-        { text: 'Aumento llamativo de sed y orina', correct: true }
-      ],
-      tutor: 'Los pequeños cambios en animales mayores pueden ser pistas de problemas importantes.',
-      explanation: 'La vigilancia en geriatría se centra en peso, movilidad, conducta y eliminaciones.'
-    },
-    {
-      type: 'traffic',
-      badge: 'Ambiente',
-      title: 'Entorno seguro',
-      instruction: 'Marca en verde las condiciones adecuadas de entorno.',
-      items: [
-        { text: 'Temperatura estable y superficies antideslizantes', color: 'green' },
-        { text: 'Escaleras y obstáculos sin adaptaciones', color: 'red' },
-        { text: 'Cama cómoda, limpia y de fácil acceso', color: 'green' },
-        { text: 'Ambiente muy ruidoso y poco predecible', color: 'red' }
-      ],
-      tutor: 'Un buen entorno reduce riesgos físicos y estrés en cualquier etapa.',
-      explanation: 'La ergonomía del espacio es clave para neonatos y geriátricos.'
-    }
-  ],
-
-  // ===================== ANÁLISIS CRÍTICO =====================
-  analisis: [
-    {
-      type: 'text',
-      badge: 'Riesgo',
-      title: 'Por qué son pacientes frágiles',
-      instruction: 'Explica con tus palabras por qué los neonatos y los geriátricos se consideran pacientes frágiles.',
-      validation: (raw) => {
-        const v = normalizar(raw);
-        return (
-          (v.includes('vulnerab') || v.includes('fragil') || v.includes('riesgo')) &&
-          (v.includes('defensa') || v.includes('inmun') || v.includes('enfermed')) &&
-          (v.includes('cuidado') || v.includes('atencion') || v.includes('control'))
-        );
-      },
-      tutor: 'Mencioná al menos un aspecto físico (salud) y uno relacionado con los cuidados.',
-      explanation: 'La menor reserva funcional hace que cualquier problema afecte más a estos pacientes.'
-    },
-    {
-      type: 'checklist',
-      badge: 'Errores',
-      title: 'Errores comunes en neonatos',
-      instruction: 'Selecciona errores que se deben evitar con neonatos.',
-      items: [
-        { text: 'Usar cualquier leche sin considerar la especie', correct: true },
-        { text: 'Calentarlos de forma brusca o con fuentes directas muy calientes', correct: true },
-        { text: 'No llevar registro de peso y tomas diarias', correct: true },
-        { text: 'Despertarlos constantemente sin necesidad para manipularlos', correct: true }
-      ],
-      tutor: 'Los errores suelen venir de improvisar sin considerar su sensibilidad.',
-      explanation: 'El manejo inadecuado de temperatura y alimentación es especialmente peligroso.'
-    },
-    {
-      type: 'traffic',
-      badge: 'Entorno geriátrico',
-      title: 'Adaptar la casa al animal mayor',
-      instruction: 'Marca en verde las adaptaciones correctas.',
-      items: [
-        { text: 'Colocar alfombras o superficies antideslizantes', color: 'green' },
-        { text: 'Permitir que suba y baje de lugares altos sin ayuda', color: 'red' },
-        { text: 'Ajustar altura de comederos y cama si le cuesta agacharse', color: 'green' },
-        { text: 'Organizar espacios para que tenga rutas de movimiento claras', color: 'green' }
-      ],
-      tutor: 'El objetivo es que se mueva con la menor dificultad posible.',
-      explanation: 'Las barreras del entorno pueden empeorar dolor, caídas y estrés.'
-    },
-    {
-      type: 'checklist',
-      badge: 'Estimulación',
-      title: 'Estimulación adecuada',
-      instruction: 'Selecciona formas de estimulación acordes a estas etapas.',
-      items: [
-        { text: 'Estimulación suave y progresiva en cachorros', correct: true },
-        { text: 'Ejercicios de baja intensidad y juegos tranquilos en geriátricos', correct: true },
-        { text: 'Evitar ruidos intensos y sobresaltos', correct: true },
-        { text: 'Respetar tiempos de descanso frecuentes', correct: true }
-      ],
-      tutor: 'Tanto el exceso como la falta de estímulos pueden ser perjudiciales.',
-      explanation: 'La estimulación debe acompañar el desarrollo o mantenimiento sin agotar al animal.'
-    },
-    {
-      type: 'traffic',
-      badge: 'Dolor',
-      title: 'Reconocer dolor en geriátricos',
-      instruction: 'Marca en verde signos compatibles con dolor crónico.',
-      items: [
-        { text: 'Dificultad para levantarse o acostarse', color: 'green' },
-        { text: 'Evitar subir a lugares donde antes subía', color: 'green' },
-        { text: 'Cambios de carácter al ser tocado', color: 'green' },
-        { text: 'Jugar y moverse igual que antes, sin cambios', color: 'red' }
-      ],
-      tutor: 'Muchos signos de dolor se confunden con “cosas de la edad”.',
-      explanation: 'Detectar dolor permite ajustar tratamientos y mejorar calidad de vida.'
-    },
-    {
-      type: 'checklist',
-      badge: 'Controles',
-      title: 'Controles recomendados',
-      instruction: 'Selecciona controles importantes para estas etapas.',
-      items: [
-        { text: 'Seguimiento del peso y crecimiento en neonatos', correct: true },
-        { text: 'Revisiones periódicas completas en geriátricos', correct: true },
-        { text: 'Chequeos de laboratorio según la indicación profesional', correct: true },
-        { text: 'Esperar a controles solo cuando hay síntomas graves', correct: false }
-      ],
-      tutor: 'Los controles permiten adelantarse a problemas, no solo reaccionar.',
-      explanation: 'La medicina preventiva es esencial en neonatología y gerontología.'
-    },
-    {
-      type: 'traffic',
-      badge: 'Tutor',
-      title: 'Rol del tutor',
-      instruction: 'Marca en verde las afirmaciones correctas.',
-      items: [
-        { text: 'Es quien ve primero los cambios sutiles', color: 'green' },
-        { text: 'No necesita recibir formación sobre cuidados especiales', color: 'red' },
-        { text: 'Participa activamente en medicación, alimentación y ambiente', color: 'green' },
-        { text: 'Debe comunicar dudas y dificultades al equipo veterinario', color: 'green' }
-      ],
-      tutor: 'El trabajo con neonatos y geriátricos es un trabajo en equipo con la familia.',
-      explanation: 'La comunicación con el tutor es fundamental para un buen seguimiento.'
-    },
-    {
-      type: 'checklist',
-      badge: 'Emoción',
-      title: 'Aspecto emocional',
-      instruction: 'Selecciona enunciados correctos sobre el componente emocional del ciclo de vida.',
-      items: [
-        { text: 'El tutor puede sentir miedo o angustia en estas etapas', correct: true },
-        { text: 'Los cambios de conducta pueden generar preocupación', correct: true },
-        { text: 'La información clara reduce ansiedad', correct: true },
-        { text: 'Ignorar las emociones del tutor mejora la relación', correct: false }
-      ],
-      tutor: 'Cuidar al animal implica también acompañar a su familia.',
-      explanation: 'La empatía y la educación mejoran la adherencia al plan de cuidados.'
-    },
-    {
-      type: 'traffic',
-      badge: 'Destete',
-      title: 'Destete adecuado',
-      instruction: 'Marca en verde las ideas correctas sobre destete.',
-      items: [
-        { text: 'Debe hacerse de forma gradual', color: 'green' },
-        { text: 'Incluye la introducción progresiva de alimento sólido adecuado', color: 'green' },
-        { text: 'Es mejor separar a los cachorros lo antes posible para que se independicen', color: 'red' },
-        { text: 'Debe considerar desarrollo físico y comportamiento', color: 'green' }
-      ],
-      tutor: 'Un buen destete favorece salud física y equilibrio conductual.',
-      explanation: 'El momento y la forma del destete influyen en el desarrollo futuro.'
-    },
-    {
-      type: 'text',
-      badge: 'Reflexión',
-      title: 'Acompañar todas las etapas',
-      instruction: 'Escribe brevemente cómo se puede acompañar al animal y al tutor desde el nacimiento hasta la vejez.',
-      validation: (raw) => {
-        const v = normalizar(raw);
-        return (
-          (v.includes('prevenc') || v.includes('control') || v.includes('chequeo')) &&
-          (v.includes('educa') || v.includes('orient') || v.includes('acompa')) &&
-          (v.includes('neonato') || v.includes('cachorro') || v.includes('geriatr'))
-        );
-      },
-      tutor: 'Pensá en prevención, educación continua y apoyo emocional en cada etapa.',
-      explanation: 'El enfoque integral abarca todo el ciclo de vida y no solo momentos de enfermedad.'
-    }
-  ],
-
-  // ===================== ESCENARIOS =====================
-  escenarios: [
-    {
-      type: 'text',
-      badge: 'Huérfanos',
-      title: 'Camada sin madre',
-      instruction: 'Una camada de cachorros queda huérfana a los pocos días. Describe cómo organizarías calor, alimentación y limpieza en las primeras 24 horas.',
-      validation: (raw) => {
-        const v = normalizar(raw);
-        return (
-          (v.includes('temperat') || v.includes('calor') || v.includes('incub') || v.includes('caja')) &&
-          (v.includes('leche') || v.includes('formula') || v.includes('tomas')) &&
-          (v.includes('higien') || v.includes('limp') || v.includes('estimular eliminacion'))
-        );
-      },
-      tutor: 'Pensá en reemplazar las funciones de la madre: calor, comida, higiene y protección.',
-      explanation: 'Los neonatos huérfanos requieren un plan intensivo de cuidados coordinados.'
-    },
-    {
-      type: 'traffic',
-      badge: 'Caída geriátrica',
-      title: 'Caída de un animal mayor',
-      instruction: 'Un perro geriátrico se cae al bajar del sillón. Marca en verde las acciones adecuadas.',
-      items: [
-        { text: 'Evaluar si hay dolor, cojeras o cambios de conducta', color: 'green' },
-        { text: 'Registrar el incidente y la hora', color: 'green' },
-        { text: 'No decir nada si parece “levantarse solo”', color: 'red' },
-        { text: 'Comentar el hecho al equipo veterinario', color: 'green' }
-      ],
-      tutor: 'Las caídas en mayores nunca deben tomarse a la ligera.',
-      explanation: 'Una caída puede agravar problemas articulares o neurológicos ya existentes.'
-    },
-    {
-      type: 'checklist',
-      badge: 'Desorientación',
-      title: 'Desorientación nocturna',
-      instruction: 'Un perro mayor deambula y vocaliza de noche. Selecciona pasos lógicos.',
-      items: [
-        { text: 'Registrar cuándo y con qué frecuencia ocurre', correct: true },
-        { text: 'Observar si hay otros cambios de memoria o conducta', correct: true },
-        { text: 'Mantener rutinas más predecibles y calmadas', correct: true },
-        { text: 'Consultar por posible deterioro cognitivo', correct: true }
-      ],
-      tutor: 'Los cambios nocturnos pueden ser parte de un síndrome cognitivo.',
-      explanation: 'La desorientación puede indicar alteraciones neurológicas o de ansiedad.'
-    },
-    {
-      type: 'traffic',
-      badge: 'Hipotermia',
-      title: 'Neonato frío y débil',
-      instruction: 'Uno de los cachorros se nota frío y con poca fuerza. Marca en verde las acciones correctas.',
-      items: [
-        { text: 'Calentarlo de forma gradual con fuentes indirectas de calor', color: 'green' },
-        { text: 'Vigilar la temperatura para no sobrecalentar', color: 'green' },
-        { text: 'Ofrecerle mucha leche de golpe inmediatamente', color: 'red' },
-        { text: 'Consultar rápido si no responde al recalentamiento', color: 'green' }
-      ],
-      tutor: 'Primero se estabiliza temperatura y luego se piensa en alimentación.',
-      explanation: 'La hipotermia reduce la capacidad de succionar y la función orgánica.'
-    },
-    {
-      type: 'checklist',
-      badge: 'Incontinencia',
-      title: 'Incontinencia en un geriátrico',
-      instruction: 'Un gato mayor comienza a orinar fuera de la bandeja. Selecciona acciones apropiadas.',
-      items: [
-        { text: 'Descartar causas médicas con una consulta', correct: true },
-        { text: 'Revisar accesibilidad, número y limpieza de las bandejas', correct: true },
-        { text: 'Registrar dónde y con qué frecuencia ocurre', correct: true },
-        { text: 'Evitar castigos, porque aumentan el estrés', correct: true }
-      ],
-      tutor: 'La incontinencia puede ser médica, ambiental o cognitiva, y hay que explorar todas las opciones.',
-      explanation: 'Cambios en eliminaciones suelen ser signos tempranos de enfermedad o incomodidad.'
-    },
-    {
-      type: 'traffic',
-      badge: 'Tutor emocional',
-      title: 'Tutor angustiado',
-      instruction: 'El tutor se angustia al ver que su perro envejece. Marca en verde las respuestas adecuadas.',
-      items: [
-        { text: 'Escuchar y validar sus emociones', color: 'green' },
-        { text: 'Decir que “no hay nada que hacer, es normal”', color: 'red' },
-        { text: 'Explicar que se pueden hacer ajustes para mejorar calidad de vida', color: 'green' },
-        { text: 'Proponer un plan de cuidados adaptados a la edad', color: 'green' }
-      ],
-      tutor: 'Acompañar al tutor es parte importante del trabajo en gerontología.',
-      explanation: 'La contención emocional favorece la adherencia a los cuidados recomendados.'
-    },
-    {
-      type: 'checklist',
-      badge: 'Socialización',
-      title: 'Socialización temprana',
-      instruction: 'Una camada comienza a explorar. Selecciona buenas prácticas.',
-      items: [
-        { text: 'Exponerlos gradualmente a sonidos y estímulos cotidianos', correct: true },
-        { text: 'Permitir experiencias positivas con personas y animales sanos', correct: true },
-        { text: 'Evitar situaciones traumáticas o forzadas', correct: true },
-        { text: 'Respetar tiempos de descanso entre experiencias nuevas', correct: true }
-      ],
-      tutor: 'La socialización bien manejada previene muchos problemas de conducta.',
-      explanation: 'Las experiencias tempranas influyen en la estabilidad emocional futura.'
-    },
-    {
-      type: 'traffic',
-      badge: 'Medicaciones',
-      title: 'Múltiples medicaciones en geriátrico',
-      instruction: 'Un perro mayor recibe varios fármacos. Marca en verde las prácticas correctas.',
-      items: [
-        { text: 'Organizar los horarios y anotar cada toma', color: 'green' },
-        { text: 'Modificar dosis según “cómo lo ve” el tutor, sin consultar', color: 'red' },
-        { text: 'Comprobar periódicamente si hay efectos adversos', color: 'green' },
-        { text: 'Avisar al equipo ante cualquier cambio llamativo', color: 'green' }
-      ],
-      tutor: 'La polimedicación requiere orden y vigilancia constante.',
-      explanation: 'Los errores de medicación tienen más impacto en animales mayores.'
-    },
-    {
-      type: 'checklist',
-      badge: 'Fin de vida',
-      title: 'Acompañar el final de vida',
-      instruction: 'Selecciona elementos que suelen formar parte del acompañamiento en fin de vida.',
-      items: [
-        { text: 'Control de dolor y malestar físico', correct: true },
-        { text: 'Adaptación del entorno para máximo confort', correct: true },
-        { text: 'Apoyo al tutor en decisiones difíciles', correct: true },
-        { text: 'Comunicación clara sobre pronóstico y opciones', correct: true }
-      ],
-      tutor: 'El objetivo es ofrecer dignidad y bienestar hasta el final.',
-      explanation: 'El enfoque paliativo contempla tanto al animal como a su familia.'
-    },
-    {
-      type: 'traffic',
-      badge: 'Prevención',
-      title: 'Prevención a lo largo de la vida',
-      instruction: 'Marca en verde ideas que relacionan neonatología, adultez y gerontología.',
-      items: [
-        { text: 'Los buenos cuidados tempranos influyen en cómo se envejece', color: 'green' },
-        { text: 'La prevención solo es importante en animales adultos', color: 'red' },
-        { text: 'Los planes de salud deben ajustarse con la edad', color: 'green' },
-        { text: 'Controles periódicos permiten detectar cambios en cualquier etapa', color: 'green' }
-      ],
-      tutor: 'Pensá el cuidado como una línea continua desde el nacimiento hasta la vejez.',
-      explanation: 'La prevención sostenida mejora la calidad y la duración de la vida del animal.'
-    }
-  ],
-
-  // ===================== PRÁCTICA =====================
-  practica: [
-    {
-      type: 'checklist',
-      badge: 'Registro neonatos',
-      title: 'Registro en camadas',
-      instruction: 'Selecciona datos que deberías registrar en una camada.',
-      items: [
-        { text: 'Peso diario de cada cría', correct: true },
-        { text: 'Frecuencia y calidad de la succión', correct: true },
-        { text: 'Temperatura del ambiente y del nido', correct: true },
-        { text: 'Observaciones de comportamiento y vocalización', correct: true }
-      ],
-      tutor: 'Los registros permiten ver la evolución real y no solo impresiones.',
-      explanation: 'La documentación detallada ayuda a detectar problemas tempranos.'
-    },
-    {
-      type: 'traffic',
-      badge: 'Plan geriátrico',
-      title: 'Plan básico para geriátricos',
-      instruction: 'Marca en verde los componentes de un plan de cuidados para animales mayores.',
-      items: [
-        { text: 'Controles clínicos regulares', color: 'green' },
-        { text: 'Revisión de dieta y peso objetivo', color: 'green' },
-        { text: 'Programa de ejercicio suave y frecuente', color: 'green' },
-        { text: 'Ignorar pequeños cambios por considerarlos “normales”', color: 'red' }
-      ],
-      tutor: 'Un plan escrito facilita la organización de la familia y del equipo.',
-      explanation: 'Los planes estructurados mejoran seguimiento y adherencia.'
-    },
-    {
-      type: 'checklist',
-      badge: 'Entrevista neonatos',
-      title: 'Entrevista a tutores de camadas',
-      instruction: 'Selecciona preguntas útiles para una entrevista inicial.',
-      items: [
-        { text: 'Tipo de alimento que reciben y frecuencia de las tomas', correct: true },
-        { text: 'Condiciones de temperatura y limpieza del área', correct: true },
-        { text: 'Si observan diferencias de tamaño o conducta entre crías', correct: true },
-        { text: 'Qué dudas y miedos tienen sobre el cuidado', correct: true }
-      ],
-      tutor: 'La entrevista te permite ajustar consejos a cada realidad.',
-      explanation: 'La recopilación de información orienta la educación al tutor.'
-    },
-    {
-      type: 'traffic',
-      badge: 'Entrevista geriátrica',
-      title: 'Entrevista a tutores de geriátricos',
-      instruction: 'Marca en verde preguntas clave.',
-      items: [
-        { text: 'Cambios en apetito, peso y actividad', color: 'green' },
-        { text: 'Dificultades para moverse o subir/bajar', color: 'green' },
-        { text: 'Cambios en eliminaciones y hábitos de sueño', color: 'green' },
-        { text: 'Evitar preguntar por comportamiento nocturno', color: 'red' }
-      ],
-      tutor: 'Conocer la rutina diaria muestra el impacto real del envejecimiento.',
-      explanation: 'Las entrevistas detalladas complementan la exploración clínica.'
-    },
-    {
-      type: 'checklist',
-      badge: 'Material',
-      title: 'Material educativo',
-      instruction: 'Selecciona materiales útiles para tutores.',
-      items: [
-        { text: 'Listas de signos de alarma por etapa', correct: true },
-        { text: 'Guías de cuidados diarios para neonatos y mayores', correct: true },
-        { text: 'Recomendaciones de adaptación del hogar', correct: true },
-        { text: 'Información de contacto para urgencias', correct: true }
-      ],
-      tutor: 'El material escrito refuerza lo que se conversa en la consulta.',
-      explanation: 'Guías y hojas informativas mejoran la comprensión y el recuerdo.'
-    },
-    {
-      type: 'traffic',
-      badge: 'Rol asistente',
-      title: 'Rol del asistente',
-      instruction: 'Marca en verde tareas propias del asistente en estas áreas.',
-      items: [
-        { text: 'Observar y registrar cambios en neonatos y geriátricos', color: 'green' },
-        { text: 'Educar a tutores sobre cuidados básicos', color: 'green' },
-        { text: 'Indicar tratamientos complejos sin supervisión profesional', color: 'red' },
-        { text: 'Colaborar en la implementación de planes de cuidado', color: 'green' }
-      ],
-      tutor: 'Tu papel es clave para que el plan se haga realidad día a día.',
-      explanation: 'El asistente actúa como enlace entre el equipo clínico y la familia.'
-    },
-    {
-      type: 'checklist',
-      badge: 'Prevención',
-      title: 'Prevención continua',
-      instruction: 'Selecciona acciones preventivas relacionadas con neonatos y geriátricos.',
-      items: [
-        { text: 'Planificar controles desde edades tempranas', correct: true },
-        { text: 'Mantener peso y nutrición adecuados a cada etapa', correct: true },
-        { text: 'Ajustar ejercicio y entorno según capacidades físicas', correct: true },
-        { text: 'Revisar medicaciones y su necesidad a lo largo del tiempo', correct: true }
-      ],
-      tutor: 'La prevención acompañada en el tiempo mejora cómo se llega a la vejez.',
-      explanation: 'Los ajustes continuos influyen en la evolución general de la salud.'
-    },
-    {
-      type: 'traffic',
-      badge: 'Comunicación',
-      title: 'Comunicación en temas sensibles',
-      instruction: 'Marca en verde estrategias adecuadas en conversaciones difíciles.',
-      items: [
-        { text: 'Usar un lenguaje claro y comprensible', color: 'green' },
-        { text: 'Permitir y respetar las emociones del tutor', color: 'green' },
-        { text: 'Minimizar el problema para evitar que se preocupe', color: 'red' },
-        { text: 'Responder preguntas y chequear si se entendió la información', color: 'green' }
-      ],
-      tutor: 'La forma en que se comunica es clave en neonatología y gerontología.',
-      explanation: 'La buena comunicación fortalece la alianza entre equipo y familia.'
-    },
-    {
-      type: 'checklist',
-      badge: 'Autoevaluación',
-      title: 'Autoevaluación del asistente',
-      instruction: 'Selecciona preguntas para revisar tu propio trabajo.',
-      items: [
-        { text: '¿Registré adecuadamente los cambios observados?', correct: true },
-        { text: '¿Comuniqué a tiempo los signos de alarma?', correct: true },
-        { text: '¿Brindé información clara y empática al tutor?', correct: true },
-        { text: '¿Busqué actualizarme sobre cuidados en estas etapas?', correct: true }
-      ],
-      tutor: 'La autoevaluación te ayuda a mejorar cada guardia.',
-      explanation: 'Reflexionar sobre la práctica aumenta la calidad de la atención.'
-    },
-    {
-      type: 'traffic',
-      badge: 'Cierre',
-      title: 'Sentido del módulo',
-      instruction: 'Marca en verde ideas que resumen el objetivo del módulo.',
-      items: [
-        { text: 'Comprender la vulnerabilidad en inicio y final de la vida', color: 'green' },
-        { text: 'Aplicar cuidados específicos según la etapa', color: 'green' },
-        { text: 'Ignorar el aspecto emocional del tutor', color: 'red' },
-        { text: 'Integrar prevención, acompañamiento y calidad de vida', color: 'green' }
-      ],
-      tutor: 'Tené presentes estos puntos al trabajar con pacientes muy jóvenes o muy mayores.',
-      explanation: 'El módulo busca una mirada integral del ciclo vital del animal.'
-    }
-  ]
-};
+        // ===== ACTIVIDADES =====
+        const modules = {
+            sintesis: [
+                {
+                    type: 'text',
+                    badge: 'cuidados iniciales',
+                    title: 'manejo del periodo prenatal',
+                    instruction: 'explica las recomendaciones nutricionales y de control médico que debe recibir la madre durante la gestación .',
+                    tutor: 'considera el equilibrio entre la ingesta energética y la actividad física para una gestación saludable.',
+                    explanation: 'durante la gestación es vital asegurar una buena alimentación, ejercicio moderado y visitas de control veterinario.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['alimentacion', 'ejercicio', 'control'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'text',
+                    badge: 'fisiología del recién nacido',
+                    title: 'características del periodo neonatal',
+                    instruction: 'describe el comportamiento y los sentidos que predominan en un cachorro durante sus primeras dos semanas de vida.',
+                    tutor: 'piensa en cómo se orienta el animal cuando sus ojos y canales auditivos permanecen cerrados.',
+                    explanation: 'los neonatos se guían por reflejos y sentidos primarios bajo un marcado termotropismo positivo inicial.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['reflejos', 'sentidos', 'termotropismo'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: 'cronología del desarrollo',
+                    title: 'periodos etarios en felinos',
+                    instruction: 'identifica las etapas y duraciones correctas que definen el crecimiento de un gato joven.',
+                    items: [
+                        { text: 'Neonatal (0-10 días)', correct: true },
+                        { text: 'Transición (10-20 días)', correct: true },
+                        { text: 'Socialización (3-8 semanas)', correct: true },
+                        { text: 'Juvenil (8 semanas a pubertad)', correct: true },
+                        { text: 'Senectud temprana (1 mes)', correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'busca los rangos de días y semanas específicos que delimitan la maduración felina en la tabla de la Unidad 1.',
+                    explanation: 'el desarrollo felino incluye los periodos neonatal, de transición y socialización hasta alcanzar la etapa juvenil.'
+                },
+                {
+                    type: 'text',
+                    badge: 'defensa biológica',
+                    title: 'concepto de inmunidad pasiva',
+                    instruction: 'explica cómo se adquiere la inmunidad pasiva natural en cachorros y cuál es el componente mediador.',
+                    tutor: 'recuerda el fluido que la madre produce inmediatamente después del parto para proteger a sus crías.',
+                    explanation: 'la inmunidad pasiva natural se obtiene mediante el calostro que transfiere anticuerpos protectores de la madre.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['calostro', 'anticuerpos', 'natural'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'blanks',
+                    anyOrder: false,
+                    badge: 'prevención sanitaria',
+                    title: 'la inmunidad activa',
+                    instruction: 'Completar la frase:<br><br>la inmunidad activa ______ se adquiere mediante las ______, mientras la activa ______ surge tras una ______.',
+                    blanks: ['artificial', 'vacunas', 'natural', 'infección'],
+                    tutor: 'diferencia entre el método médico preventivo y la respuesta espontánea del cuerpo ante un patógeno.',
+                    explanation: 'la inmunidad activa se genera por vacunas artificiales o por una infección natural previa.'
+                },
+                {
+                    type: 'text',
+                    badge: 'tipos de biológicos',
+                    title: 'vacunas de virus vivo modificado',
+                    instruction: 'define qué caracteriza a las vacunas atenuadas y cuál es su principal ventaja respecto a la protección.',
+                    tutor: 'reflexiona sobre la capacidad de estos agentes para replicarse sin causar enfermedad severa.',
+                    explanation: 'el virus vivo modificado en las vacunas permite generar memoria inmunológica prolongada y celular.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['virus', 'modificado', 'memoria'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: 'plan sanitario',
+                    title: 'vacunas esenciales caninas (Core)',
+                    instruction: 'selecciona los agentes infecciosos contra los cuales la vacunación se considera obligatoria por su riesgo o prevalencia.',
+                    items: [
+                        { text: 'Distemper (Moquillo)', correct: true },
+                        { text: 'Parvovirus canino tipo 2', correct: true },
+                        { text: 'Rabia', correct: true },
+                        { text: 'Bordetella bronchiseptica', correct: false },
+                        { text: 'Giardiasis', correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'busca las enfermedades que tienen carácter legal o una alta tasa de mortalidad mencionadas en la Unidad 2.',
+                    explanation: 'las vacunas contra distemper, parvovirus y rabia son obligatorias por su riesgo vital y legal.'
+                },
+                {
+                    type: 'text',
+                    badge: 'estudio de la vejez',
+                    title: 'definición de gerontología',
+                    instruction: 'explica el objetivo de la gerontología veterinaria según la introducción de la Unidad 4.',
+                    tutor: 'piensa en si esta especialidad busca curar problemas avanzados o anticiparse a ellos.',
+                    explanation: 'es el estudio del envejecimiento animal enfocado en prevenir enfermedades antes de su instauración clínica.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['estudio', 'envejecimiento', 'prevenir'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'traffic',
+                    badge: 'clasificación del geronte',
+                    title: 'edades geriátricas por peso',
+                    instruction: 'Marca afirmaciones correctas sobre el inicio de la tercera edad según el tamaño del perro.',
+                    items: [
+                        { text: 'Los perros gigantes se consideran geriátricos a los 7,5 años.', color: 'green' },
+                        { text: 'Los perros pequeños entran a la tercera edad a los 5 años.', color: 'red' },
+                        { text: 'Un perro mediano es geronte alrededor de los 10,9 años.', color: 'green' },
+                        { text: 'La tercera edad comienza igual para todas las razas de gatos.', color: 'red' }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'asocia el tamaño corporal con el desgaste biológico y la expectativa de vida relativa.',
+                    explanation: 'la vejez inicia según el peso, siendo los gigantes gerontes a los 7,5 años y los pequeños a los 11,5.'
+                },
+                {
+                    type: 'text',
+                    badge: 'longevidad avanzada',
+                    title: 'el concepto de cuarta edad',
+                    instruction: 'puntualiza qué determina que un animal sea categorizado en la cuarta edad según las tendencias actuales.',
+                    tutor: 'considera a aquellos pacientes que superan con creces el rango promedio de su grupo.',
+                    explanation: 'los animales muy longevos (13-14 años) se categorizan según su raza y tamaño en la cuarta edad.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['longevos', 'raza', 'tamano'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                }
+            ],
+            analisis: [
+                {
+                    type: 'text',
+                    badge: 'urgencias neonatales',
+                    title: 'riesgos de hipoxia e hipotermia',
+                    instruction: 'analiza qué factores maternos incrementan el riesgo de muerte por falta de oxígeno y calor en el parto.',
+                    tutor: 'observa situaciones donde la madre no puede o no quiere atender a la camada.',
+                    explanation: 'la muerte o enfermedad materna y la agalactia aumentan la hipoxia e hipotermia fatal del cachorro.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['muerte', 'enfermedad', 'agalactia'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'text',
+                    badge: 'patología del desarrollo',
+                    title: 'síndrome del cachorro débil',
+                    instruction: 'explica por qué esta condición representa una alta tasa de mortalidad durante las primeras dos semanas de vida.',
+                    tutor: 'piensa en cómo el bajo peso inicial y la falta de alimentación desencadenan un ciclo irreversible.',
+                    explanation: 'esta condición causa alta mortalidad por anorexia progresiva y escaso peso inicial en los cachorros.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['anorexia', 'mortalidad', 'peso'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: 'fallas inmunológicas',
+                    title: 'causas de vacunación fallida',
+                    instruction: 'identifica los errores de manejo y factores del paciente que impiden una respuesta inmune adecuada tras la inyección.',
+                    items: [
+                        { text: 'Almacenamiento en congelador', correct: true },
+                        { text: 'Animal muy parasitado', correct: true },
+                        { text: 'Estrés post-vacunal', correct: true },
+                        { text: 'Uso de solución fisiológica estéril', correct: false },
+                        { text: 'Hipotermia', correct: true }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'busca elementos que inactiven el biológico o que supriman las defensas naturales del animal.',
+                    explanation: 'la vacunación falla por mal almacenamiento, exceso de parásitos o estados de estrés y frío.'
+                },
+                {
+                    type: 'text',
+                    badge: 'interferencia inmunitaria',
+                    title: 'impacto de los anticuerpos maternos',
+                    instruction: 'critica la relación entre los anticuerpos del calostro y el éxito de la primera vacuna en animales jóvenes.',
+                    tutor: 'visualiza qué sucede cuando las defensas de la madre "atacan" al virus de la vacuna antes que el cachorro.',
+                    explanation: 'ocurre una interferencia donde los antígenos de la vacuna son neutralizados por los anticuerpos maternos.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['interferencia', 'antigenos', 'neutralizados'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'blanks',
+                    anyOrder: false,
+                    badge: 'riesgos en medicina felina',
+                    title: 'sarcomas por vacunación',
+                    instruction: 'Completar la frase:<br><br>los gatos pueden desarrollar ______ invasivos debido a los ______ de las vacunas, por lo que se deben aplicar en las ______.',
+                    blanks: ['sarcomas', 'coadyuvantes', 'extremidades'],
+                    tutor: 'asocia la formación de tumores con la zona de inyección y la posibilidad de cirugía radical.',
+                    explanation: 'los sarcomas inducidos por coadyuvantes obligan a vacunar en extremidades para facilitar una posible amputación.'
+                },
+                {
+                    type: 'text',
+                    badge: 'dilemas de castración',
+                    title: 'mitos de la osteoporosis senil',
+                    instruction: 'evalúa la teoría endocrinológica sobre la castración temprana y la debilidad ósea en la vejez.',
+                    tutor: 'considera si existe evidencia científica concluyente que respalde esta relación.',
+                    explanation: 'se teoriza que la deficiencia de estrógeno por castración temprana causa osteoporosis, aunque faltan certificaciones.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['osteoporosis', 'estrogeno', 'deficiencia'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: 'nutrición geriátrica',
+                    title: 'consecuencias de la obesidad en vejez',
+                    instruction: 'selecciona los problemas de salud que se agravan cuando un animal geronte tiene sobrepeso.',
+                    items: [
+                        { text: 'Hipertensión arterial', correct: true },
+                        { text: 'Dolores articulares', correct: true },
+                        { text: 'Atrofia muscular por sedentarismo', correct: true },
+                        { text: 'Mejora de la elasticidad pulmonar', correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'piensa en el impacto del peso extra sobre el corazón y las articulaciones ya desgastadas.',
+                    explanation: 'la obsidad en gerontes causa hipertensión, agrava dolores articulares y favorece la atrofia muscular.'
+                },
+                {
+                    type: 'text',
+                    badge: 'deterioro fisiológico',
+                    title: 'inmunodepresión en el animal viejo',
+                    instruction: 'detalla cómo afecta la baja de defensas generalizada en la manifestación de enfermedades comunes como la papilomatosis.',
+                    tutor: 'compara la reacción de un cachorro frente a la de un geronte ante el mismo virus.',
+                    explanation: 'debido a la inmunodepresión, el perro viejo no levanta defensas y presenta cada vez más verrugas.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['inmunodepresion', 'defensas', 'verrugas'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'traffic',
+                    badge: 'sistema genitourinario',
+                    title: 'incontinencia en hembras castradas',
+                    instruction: 'Marca afirmaciones correctas sobre la pérdida de control miccional tras la cirugía.',
+                    items: [
+                        { text: 'Es más frecuente en hembras castradas por hipoestrogenismo.', color: 'green' },
+                        { text: 'Se soluciona administrando estrógeno externo.', color: 'green' },
+                        { text: 'Las perras enteras nunca sufren de incontinencia.', color: 'red' },
+                        { text: 'La administración de estrógeno no tiene efectos secundarios.', color: 'red' }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'asocia la falta de hormonas ováricas con la debilidad de los mecanismos de retención urinaria.',
+                    explanation: 'el hipoestrogenismo causa incontinencia en hembras, tratándose con estrógeno bajo vigilancia medular.'
+                },
+                {
+                    type: 'text',
+                    badge: 'neurología geriátrica',
+                    title: 'síndrome senil y Alzheimer canino',
+                    instruction: 'analiza los cambios anatómicos en el cerebro del perro que presenta conductas similares al Alzheimer humano.',
+                    tutor: 'busca alteraciones en el grosor del tejido cerebral y el tamaño de los espacios internos de líquido.',
+                    explanation: 'el síndrome senil disminuye la corteza cerebral y aumenta los ventrículos, alterando el comportamiento del perro.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['corteza', 'ventriculos', 'comportamiento'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                }
+            ],
+            escenarios: [
+                {
+                    type: 'text',
+                    badge: 'manejo conductual',
+                    title: 'el periodo de socialización',
+                    instruction: 'relata las consecuencias de reforzar conductas inadecuadas durante el periodo de 4 a 12 semanas en cachorros.',
+                    tutor: 'visualiza cómo las experiencias en este rango de edad moldean la personalidad adulta.',
+                    explanation: 'el periodo de socialización es crítico, pues las conductas aprendidas quedan fijadas en su comportamiento futuro.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['socializacion', 'conductas', 'comportamiento'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'traffic',
+                    badge: 'cuidados ambientales',
+                    title: 'temperatura para huérfanos',
+                    instruction: 'Marca afirmaciones correctas sobre el manejo térmico en la primera semana de vida.',
+                    items: [
+                        { text: 'La temperatura ambiental ideal debe ser de 30-32 °C.', color: 'green' },
+                        { text: 'Los cachorros regulan su temperatura perfectamente desde el nacimiento.', color: 'red' },
+                        { text: 'Se deben usar lámparas de 75-100w a una distancia de 70-90 cm.', color: 'green' },
+                        { text: 'El exceso de calor no representa ningún peligro para el neonato.', color: 'red' }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'recuerda que el factor térmico es el más importante ya que los recién nacidos no termorregulan.',
+                    explanation: 'la temperatura debe ser de 30-32 °C usando lámparas adecuadas para compensar la falta de termorregulación.'
+                },
+                {
+                    type: 'text',
+                    badge: 'enfermería neonatal',
+                    title: 'estimulación de conductas de eliminación',
+                    instruction: 'propone un escenario donde el auxiliar debe suplir la función materna de higiene en un cachorro de 10 días.',
+                    tutor: 'busca la maniobra necesaria para que el animal logre orinar y defecar después de comer.',
+                    explanation: 'se debe estimular el reflejo anogenital posterior a cada alimentación durante las primeras tres semanas.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['reflejo', 'anogenital', 'alimentacion'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: 'obstetricia veterinaria',
+                    title: 'problemas críticos en el parto',
+                    instruction: 'un criador informa que su perra tiene dificultades para parir. Identifica las posibles causas de riesgo para las crías.',
+                    items: [
+                        { text: 'Muerte de la madre', correct: true },
+                        { text: 'Hypoxia por aumento de CO2', correct: true },
+                        { text: 'Camadas muy numerosas', correct: true },
+                        { text: 'Ejercicio excesivo meses antes del servicio', correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'busca los factores que impiden la respiración inmediata o el cuidado directo del neonato tras nacer.',
+                    explanation: 'el riesgo aumenta por muerte materna, hipoxia severa o ante camadas demasiado numerosas.'
+                },
+                {
+                    type: 'text',
+                    badge: 'patología neonatal',
+                    title: 'manejo del síndrome del nadador',
+                    instruction: 'describe los cambios ambientales necesarios para tratar a un cachorro que presenta la posición de "nadando".',
+                    tutor: 'piensa en cómo mejorar el agarre de las patas para estimular los nervios y músculos.',
+                    explanation: 'se deben evitar suelos lisos para que el cachorro logre estimular sus vías propioceptivas.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['suelos', 'lisos', 'propioceptivas'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'traffic',
+                    badge: 'riesgos sanitarios',
+                    title: 'permanencia viral en el ambiente',
+                    instruction: 'Marca reglas para ingresar un cachorro a un lugar donde hubo enfermedades infecciosas.',
+                    items: [
+                        { text: 'El Parvovirus puede vivir un año en el ambiente.', color: 'green' },
+                        { text: 'El virus del Moquillo sobrevive 15 días fuera del animal.', color: 'green' },
+                        { text: 'Es seguro ingresar al cachorro sin ninguna dosis de vacuna previa.', color: 'red' },
+                        { text: 'Se recomienda que el cachorro tenga mínimo una dosis antes de ingresar.', color: 'green' }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'considera la alta resistencia de ciertos virus en el entorno y la necesidad de una protección mínima inicial.',
+                    explanation: 'el Parvovirus persiste un año, exigiendo que el cachorro tenga al menos una dosis vacunal.'
+                },
+                {
+                    type: 'text',
+                    badge: 'medicina preventiva',
+                    title: 'vacunación en alto riesgo',
+                    instruction: 'relata qué medidas se deben tomar si se decide vacunar a un perro que convive con otros animales enfermos.',
+                    tutor: 'reflexiona sobre la necesidad de separar al animal y esperar a que el virus "dé la cara" antes de pincharlo.',
+                    explanation: 'se debe generar un ambiente propicio, apartando al perro y esperando el periodo de incubación.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['ambiente', 'propicio', 'incubacion'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: 'sintomatología felina',
+                    title: 'señales del Calicivirus',
+                    instruction: 'un gato es ingresado a internación con sospecha de virosis respiratoria. Selecciona los hallazgos compatibles con Calicivirus.',
+                    items: [
+                        { text: 'Úlceras en la lengua o paladar', correct: true },
+                        { text: 'Temperatura elevada', correct: true },
+                        { text: 'Artritis en neonatos', correct: true },
+                        { text: 'Secreción mucopurulenta verde solo en ojos', correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'busca las lesiones dolorosas en la boca que impiden la alimentación y el dolor articular mencionado en la Unidad 3.',
+                    explanation: 'el Calicivirus se manifiesta con úlceras bucales, fiebre y posible artritis en pacientes muy jóvenes.'
+                },
+                {
+                    type: 'text',
+                    badge: 'geriatría aplicada',
+                    title: 'signos de síndrome senil en perros',
+                    instruction: 'propone tres conductas típicas que un propietario podría notar en un perro con deterioro cognitivo avanzado.',
+                    tutor: 'visualiza a un animal que parece "desconectado" de su entorno habitual.',
+                    explanation: 'presentan cambios de comportamiento, parecen sordos y se quedan con la mirada perdida hacia la nada.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['comportamiento', 'sordos', 'mirada'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'traffic',
+                    badge: 'terapéutica geriátrica',
+                    title: 'uso de vasodilatadores cerebrales',
+                    instruction: 'Marca reglas de uso de fármacos como la propentofilina para pacientes seniles.',
+                    items: [
+                        { text: 'Se utilizan como preventivos antes de aparecer síntomas.', color: 'red' },
+                        { text: 'Se dan cuando ya existen signos de síndrome senil.', color: 'green' },
+                        { text: 'Su función es irrigar mejor el cerebro del paciente.', color: 'green' },
+                        { text: 'Estos fármacos carecen de uso en medicina veterinaria.', color: 'red' }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'identifica que estos medicamentos no evitan el proceso, sino que mejoran el flujo sanguíneo una vez detectado el problema.',
+                    explanation: 'la propentofilina se indica para irrigar mejor el cerebro ante signos confirmados de síndrome senil.'
+                }
+            ],
+            practica: [
+                {
+                    type: 'checklist',
+                    badge: 'taller de enfermería',
+                    title: 'materiales para la alimentación de huérfanos',
+                    instruction: 'identifica los elementos necesarios para alimentar de forma segura a un neonato sin reflejo de succión.',
+                    items: [
+                        { text: 'Sonda orogástrica', correct: true },
+                        { text: 'Calibrador de orificios', correct: false },
+                        { text: 'Jeringa de 1 cm', correct: true },
+                        { text: 'Cinta para marcar distancia', correct: true },
+                        { text: 'Biberón exprimible', correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'busca las herramientas que permiten llevar el alimento directamente al estómago evitando la vía respiratoria.',
+                    explanation: 'se requiere una sonda marcada con cinta y una jeringa para administrar el sustituto lácteo.'
+                },
+                {
+                    type: 'text',
+                    badge: 'técnica de intubación',
+                    title: 'colocación de sonda orogástrica',
+                    instruction: 'explica el procedimiento para determinar la profundidad de inserción de la sonda en un cachorro.',
+                    tutor: 'utiliza un punto anatómico externo que coincida con la ubicación del estómago.',
+                    explanation: 'se debe ir marcando la distancia semanalmente hasta alcanzar el nivel de la última costilla.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['marcando', 'distancia', 'costilla'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'blanks',
+                    anyOrder: false,
+                    badge: 'nutrición neonatal',
+                    title: 'receta de sustituto lácteo canino',
+                    instruction: 'Completar la frase:<br><br>se mezclan 800 ml de leche de ______, 200 ml de ______ y 1 ______ de huevo.',
+                    blanks: ['vaca', 'crema de leche', 'yema'],
+                    tutor: 'busca los ingredientes que aumentan el contenido de grasa para asemejarla a la leche de perra.',
+                    explanation: 'el sustituto incluye leche de vaca, crema de leche y una yema para nutrir al cachorro.'
+                },
+                {
+                    type: 'traffic',
+                    badge: 'protocolo de vacunación',
+                    title: 'sitios de inyección en gatos',
+                    instruction: 'Marca los lugares correctos para aplicar vacunas .',
+                    items: [
+                        { text: 'La Triple Felina se aplica en el miembro anterior derecho.', color: 'green' },
+                        { text: 'La vacuna contra la Rabia se inyecta en el miembro posterior derecho.', color: 'green' },
+                        { text: 'La vacuna de ViLeF se aplica en el miembro posterior izquierdo.', color: 'green' },
+                        { text: 'Todas las vacunas deben aplicarse en el pliegue de la nuca.', color: 'red' }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'recuerda la importancia de separar los sitios de inyección para monitorear posibles reacciones locales graves.',
+                    explanation: 'se vacuna en miembro anterior derecho (Triple) y posteriores para Rabia y ViLeF por seguridad.'
+                },
+                {
+                    type: 'text',
+                    badge: 'procedimiento de diagnóstico',
+                    title: 'test de inmunocromatografía',
+                    instruction: 'describe el procedimiento técnico de carga de muestra y tiempo de espera para un test de VIF/ViLeF.',
+                    tutor: 'identifica la cantidad de gotas de fluido biológico y de solución reveladora necesarias.',
+                    explanation: 'se colocan 2 gotas de sangre con 5 de reactivo y se esperan 10 minutos para leer.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['sangre', 'reactivo', 'minutos'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: 'análisis clínico',
+                    title: 'protocolo de desparasitación canina',
+                    instruction: 'selecciona los fármacos y periodos recomendados para el control de parásitos en cachorros.',
+                    items: [
+                        { text: '15-30 días (Febendazole/Levamisol)', correct: true },
+                        { text: '45-60 días (Praziquantel)', correct: true },
+                        { text: 'Preventiva cada 3-4 meses', correct: true },
+                        { text: '12 meses (Albendazol dosis única)', correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'busca el esquema que inicia en el primer mes de vida y culmina con refuerzos periódicos.',
+                    explanation: 'el plan incluye Febendazole a los 15 días y Praziquantel a los 45, con refuerzos cada 4 meses.'
+                },
+                {
+                    type: 'text',
+                    badge: 'taller de laboratorio',
+                    title: 'coproparasitológico directo',
+                    instruction: 'explica el procedimiento rápido que se realiza durante la consulta usando el termómetro clínico.',
+                    tutor: 'piensa en cómo obtener una muestra mínima de materia fecal durante el examen físico.',
+                    explanation: 'se extiende la muestra del termómetro en un portaobjeto para observar directamente al microscopio.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['termometro', 'portaobjeto', 'microscopio'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'traffic',
+                    badge: 'medicina de prevención',
+                    title: 'cronograma de chequeos geriátricos',
+                    instruction: 'Marca las acciones obligatorias para el control del paciente de tercera edad.',
+                    items: [
+                        { text: 'Se deben realizar chequeos periódicos con examen clínico.', color: 'green' },
+                        { text: 'La ecografía de órganos es un estudio complementario recomendado.', color: 'green' },
+                        { text: 'Solo se debe acudir al veterinario cuando el animal deje de comer.', color: 'red' },
+                        { text: 'Es necesario medir la glucemia para detectar Diabetes Mellitus.', color: 'green' }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'prioriza la detección precoz de enfermedades mediante pruebas de sangre e imagen antes de que sean graves.',
+                    explanation: 'el chequeo periódico incluye examen clínico, ecografía y medición de glucemia en gerontes.'
+                },
+                {
+                    type: 'text',
+                    badge: 'examen odontológico',
+                    title: 'revisión dental en gerontes',
+                    instruction: 'describe qué hallazgos debe buscar el asistente durante la inspección de la boca en un perro viejo.',
+                    tutor: 'observa el estado de las encías, la acumulación de depósitos minerales y la integridad de los dientes.',
+                    explanation: 'se debe detectar periodontitis, presencia de sarro y pérdida o fractura de piezas dentales.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['periodontitis', 'sarro', 'piezas'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: 'semiotecnia sistemática',
+                    title: 'componentes del examen físico geronte',
+                    instruction: 'identifica las áreas y maniobras que componen la revisión sistemática del perro y gato geronte.',
+                    items: [
+                        { text: 'Palpación abdominal', correct: true },
+                        { text: 'Inspección ótica y ocular', correct: true },
+                        { text: 'Auscultación torácica', correct: true },
+                        { text: 'Examen neurológico', correct: true },
+                        { text: 'Test de velocidad en carrera', correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'busca los ocho puntos clave del examen físico detallados al final de la Unidad 4.',
+                    explanation: 'el examen incluye palpación abdominal, auscultación torácica y una revisión neurológica y sensorial completa.'
+                }
+            ]
+        };
 
         let currentModule = '';
         let currentIndex = 0;
@@ -1196,10 +1192,27 @@ const modules = {
             } else if (data.type === 'blanks') {
                 const inputs = document.querySelectorAll('.fill-input');
                 let hits = 0;
+                let usedAnswers = [];
                 inputs.forEach(inp => {
-                    const v = normalizar(inp.value);
-                    const ans = normalizar(inp.dataset.ans);
-                    if (v.length > 1 && ans.startsWith(v.slice(0, Math.max(2, Math.min(v.length, ans.length))))) hits++;
+                    const v = normalizar(inp.value.trim());
+                    if (v.length > 0) {
+                        if (data.anyOrder) {
+                            const matchedIdx = data.blanks.findIndex((ans, idx) => {
+                                if (usedAnswers.includes(idx)) return false;
+                                const normAns = normalizar(ans.trim());
+                                return (normAns === v || (v.length > 1 && normAns.startsWith(v.slice(0, Math.max(2, Math.min(v.length, normAns.length))))));
+                            });
+                            if (matchedIdx !== -1) {
+                                hits++;
+                                usedAnswers.push(matchedIdx);
+                            }
+                        } else {
+                            const ans = normalizar(inp.dataset.ans.trim());
+                            if (ans === v || (v.length > 1 && ans.startsWith(v.slice(0, Math.max(2, Math.min(v.length, ans.length)))))) {
+                                hits++;
+                            }
+                        }
+                    }
                 });
                 isCorrect = (hits === data.blanks.length);
             } else if (data.type === 'traffic') {
@@ -1252,32 +1265,5 @@ const modules = {
             }
         }
     </script>
-<script>
-/* 🐾 HUELLAS SOLO EN PANTALLA INICIAL */
-let lastHuella = 0;
-
-document.addEventListener("mousemove", (e) => {
-    // SOLO cuando está visible la pantalla de selección
-    const inicio = document.getElementById("selectionScreen");
-    if (!inicio || inicio.style.display === "none") return;
-
-    const now = Date.now();
-    if (now - lastHuella < 140) return; // velocidad suave
-    lastHuella = now;
-
-    const huella = document.createElement("span");
-    huella.className = "huella";
-    huella.textContent = "🐾";
-
-    huella.style.left = (e.clientX + 4) + "px";
-    huella.style.top = (e.clientY + 4) + "px";
-
-    document.body.appendChild(huella);
-
-    setTimeout(() => {
-        huella.remove();
-    }, 2800);
-});
-</script>
 </body>
 </html>
